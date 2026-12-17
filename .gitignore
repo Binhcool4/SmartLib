@@ -1,0 +1,26 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Backend (Java / Gradle / Spring Boot)
+backend/build/
+backend/.gradle/
+backend/target/
+backend/.idea/
+!backend/gradle/wrapper/gradle-wrapper.jar
+*.jar
+*.war
+*.log
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
