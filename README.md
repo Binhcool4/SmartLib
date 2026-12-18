@@ -6,7 +6,8 @@ Hệ thống quản lý thư viện sách thông minh (**Smart Library**) đư�
 - `backend/`: Spring Boot 3.x, Spring Security, JWT, Spring Data JPA, MySQL, MinIO SDK, Flyway.
 - `frontend/`: React + Vite, Axios, React Router.
 - `deployments/`: `docker-compose.yml` chạy đồng bộ MySQL, MinIO, Backend và Frontend.
-- `docs/`: Tài liệu kiến trúc (`architecture.md`), sơ đồ ERD (`erd.md`), và đặc tả API (`api-spec.md`).
+- `docs/`: Tài liệu kiến trúc (`ARCHITECTURE.md`), kế hoạch công việc theo ngày (`DAILY_WORK_PLAN.md`), sơ đồ ERD (`erd.md`) và đặc tả API (`api-spec.md`).
+- Tài liệu quản lý & đặc tả gốc: `SRS_He_thong_quan_ly_thu_vien_thong_minh_v1_2.docx` (`SRS-SLMS-v1.2`) và `Ke_hoach_du_an_thu_vien_thong_minh_theo_SRS_v1_2.xlsx`.
 - `scripts/`: Script dữ liệu mẫu (`seed_data.sql`).
 
 ## Hướng dẫn cài đặt & chạy
