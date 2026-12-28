@@ -43,6 +43,13 @@ public class Book {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(length = 500)
+    private String tags;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private boolean active = true;
+
     @Builder.Default
     @Column(name = "created_at", updatable = false)
     private Instant createdAt = Instant.now();
