@@ -21,10 +21,10 @@ jobs:
           distribution: 'temurin'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build with Gradle
+      - name: Test and build with Gradle
         run: |
           chmod +x gradlew
-          ./gradlew build -x test --no-daemon
+          ./gradlew test --tests "*ServiceTest" bootJar --no-daemon
 
   frontend-build:
     runs-on: ubuntu-latest

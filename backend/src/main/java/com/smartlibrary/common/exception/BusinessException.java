@@ -35,6 +35,6 @@ public class BusinessException extends RuntimeException {
     }
 
     public static BusinessException unprocessable(String errorCode, String message) {
-        return new BusinessException(HttpStatus.UNPROCESSABLE_ENTITY, errorCode, message);
+        return new BusinessException(HttpStatus.UNPROCESSABLE_CONTENT, errorCode, message);
     }
 }

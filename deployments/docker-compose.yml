@@ -51,6 +51,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-smartlib_secret}
       JWT_SECRET: ${JWT_SECRET:-change-this-to-a-very-long-256-bit-secret-key-for-smart-library}
       MINIO_ENDPOINT: http://minio:9000
+      MINIO_PUBLIC_URL: ${MINIO_PUBLIC_URL:-/storage}
       MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
       MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
       MINIO_BUCKET_NAME: ${MINIO_BUCKET_NAME:-smart-library-covers}
