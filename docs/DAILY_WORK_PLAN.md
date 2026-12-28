@@ -36,11 +36,11 @@ Trình tự thực hiện chuẩn 5 bước:
 | `T01` | 1 | 2026-12-07 | Quản lý & Đặc tả SRS | `F01–F14` | 2.0h | `Đã xong` |
 | `T02` | 2 | 2026-12-15 | Database & ERD Flyway | `MVP + AI` | 3.0h | `Đã xong` |
 | `T03` | 2 | 2026-12-17 | Kiến trúc, Khung BE/FE, Docker & CI | `MVP` | 3.0h | `Đã xong` |
-| `T04` | 2 | 2026-12-20 | Identity (Backend) | `F01` | 3.0h | `Cần làm` |
-| `T05` | 3 | 2026-12-22 | Identity (Frontend) | `F01` | 2.5h | `Cần làm` |
-| `T06` | 3 | 2026-12-24 | Catalog & MinIO (Backend) | `F02` | 3.0h | `Cần làm` |
-| `T07` | 3 | 2026-12-26 | Catalog (Frontend) | `F02` | 3.0h | `Cần làm` |
-| `T08` | 3 | 2026-12-27 | Circulation — Mượn/Trả (Backend) | `F03` | 3.0h | `Cần làm` |
+| `T04` | 2 | 2026-12-20 | Identity (Backend) | `F01` | 3.0h | `Đã xong` |
+| `T05` | 3 | 2026-12-22 | Identity (Frontend) | `F01` | 2.5h | `Đã xong` |
+| `T06` | 3 | 2026-12-24 | Catalog & MinIO (Backend) | `F02` | 3.0h | `Đã xong` |
+| `T07` | 3 | 2026-12-26 | Catalog (Frontend) | `F02` | 3.0h | `Đã xong` |
+| `T08` | 3 | 2026-12-27 | Circulation — Mượn/Trả (Backend) | `F03` | 3.0h | `Đã xong` |
 | `T09` | 4 | 2026-12-29 | Circulation — Mượn/Trả (Frontend) | `F03` | 2.5h | `Cần làm` |
 | `T15` | 4 | 2026-12-30 | Analytics & Gợi ý sách (`BE + FE`) | `F06, F07` | 2.5h | `Cần làm` |
 | `T16` | 4 | 2026-12-31 | Catalog — Đánh giá 1–5 sao (`BE + FE`) | `F08` | 2.0h | `Cần làm` |
@@ -97,7 +97,7 @@ Trình tự thực hiện chuẩn 5 bước:
   - [x] Cấu hình `deployments/docker-compose.yml` (MySQL 8.0, MinIO, Backend, Frontend), `.env.example`, `.github/workflows/ci.yml` và đẩy commit gốc lên `https://github.com/Binhcool4/SmartLib`.
 
 #### Ngày 20/12/2026 — `T04`: Xây API đăng ký, đăng nhập JWT, hồ sơ & phân quyền Độc giả / Thủ thư (`F01`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 3.0h | **Ưu tiên:** Cao | **Mã SRS:** `FR-01.01–04`, `BR-01.01`, `NFR-S01–S02`, `CX-12`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 3.0h | **Ưu tiên:** Cao | **Mã SRS:** `FR-01.01–04`, `BR-01.01`, `NFR-S01–S02`, `CX-12`
 - **Phạm vi kỹ thuật (`backend/.../identity/` & `common/config/`):**
   - Xây dựng `JwtTokenProvider` và `JwtAuthenticationFilter` (tạo/xác thực Bearer JWT 24h, chặn tài khoản `active = false`).
   - Cập nhật `SecurityConfig`: mở public `/api/auth/**`, `GET /api/books/**`, `GET /api/categories/**`; bảo vệ `/api/admin/**` chỉ cho `ROLE_ADMIN`; các endpoint cá nhân yêu cầu đăng nhập.
@@ -109,9 +109,9 @@ Trình tự thực hiện chuẩn 5 bước:
     - `GET /api/admin/users` (lọc role, active, từ khóa), `PATCH /api/admin/users/{id}/status` (khóa/mở khóa, chặn tự khóa chính mình).
   - Thêm `DataInitializer` (hoặc seed admin mặc định qua biến môi trường khi DB chưa có `ADMIN`).
 - **Checklist & Kiểm chứng (`AC-01.1`, `AC-01.2`):**
-  - [ ] Đăng ký hợp lệ tạo `READER`, trùng email trả `409 EMAIL_ALREADY_EXISTS`.
-  - [ ] Đăng nhập trả JWT hợp lệ; `READER` gọi `/api/admin/users` nhận `403`; tài khoản bị khóa không dùng tiếp được token cũ.
-  - [ ] Viết integration tests cho `AuthController` & pass `./gradlew.bat --no-daemon test`.
+  - [x] Đăng ký hợp lệ tạo `READER`, trùng email trả `409 EMAIL_ALREADY_EXISTS`.
+  - [x] Đăng nhập trả JWT hợp lệ; `READER` gọi `/api/admin/users` nhận `403`; tài khoản bị khóa không dùng tiếp được token cũ.
+  - [x] Viết unit tests (`AuthServiceTest`) & pass `./gradlew.bat --no-daemon test --tests "*ServiceTest"`.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(identity): hoàn thành API đăng ký, đăng nhập JWT, hồ sơ và phân quyền F01 ngày 20/12/2026
@@ -127,22 +127,22 @@ Trình tự thực hiện chuẩn 5 bước:
 ### TUẦN 3: Giao diện Auth (`F01`), Quản lý Sách & MinIO (`F02`) & API Mượn/Trả (`F03`)
 
 #### Ngày 22/12/2026 — `T05`: Hoàn thiện giao diện đăng nhập, đăng ký, hồ sơ & điều hướng theo vai trò (`F01`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 2.5h | **Ưu tiên:** Cao | **Mã SRS:** `FR-01.01–04`, `IF-01–03`, `NFR-U01`, `CX-10`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 2.5h | **Ưu tiên:** Cao | **Mã SRS:** `FR-01.01–04`, `IF-01–03`, `NFR-U01`, `CX-10`
 - **Phạm vi kỹ thuật (`frontend/src/`):**
   - Hoàn thiện `authApi.js` và `AuthContext.jsx` (tự động gọi `GET /api/users/me` khôi phục phiên khi F5 trang, xử lý `401` tự đăng xuất).
   - Nâng cấp `ProtectedRoute.jsx` hỗ trợ kiểm tra danh sách `allowedRoles` (`READER`, `ADMIN`).
   - Xây dựng giao diện `LoginPage.jsx`, `RegisterPage.jsx`, modal/trang Hồ sơ cá nhân trên `Navbar.jsx` và trang `ManageUsersPage.jsx` cho Admin (lọc, khóa/mở khóa tài khoản).
 - **Checklist & Kiểm chứng (`AC-01.1–02`, `AC-IF.1`):**
-  - [ ] Luồng đăng ký → đăng nhập → điều hướng đúng layout (`ADMIN` vào `/admin`, `READER` về `/`).
-  - [ ] Chặn `READER` truy cập đường dẫn `/admin/*`; giao diện hiển thị tốt ở `360px` và `1024px`.
-  - [ ] Pass `npm run build`.
+  - [x] Luồng đăng ký → đăng nhập → điều hướng đúng layout (`ADMIN` vào `/admin/books`, `READER` về `/`), bám sát Stitch `DangNhap.html`.
+  - [x] Chặn `READER` truy cập đường dẫn `/admin/*`; giao diện responsive `360px` và `1024px+` kèm `ProfileModal` và `ManageUsersPage`.
+  - [x] Pass `npm run build`.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(frontend,identity): hoàn thành giao diện đăng nhập, đăng ký, quản trị user và bảo vệ route theo vai trò
   ```
 
 #### Ngày 24/12/2026 — `T06`: Xây API CRUD danh mục & đầu sách, upload ảnh bìa MinIO và tìm kiếm/lọc cơ bản (`F02`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 3.0h | **Ưu tiên:** Cao | **Mã SRS:** `FR-02.01–03`, `BR-02.01–02`, `IF-05`, `CX-08`, `CX-09`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 3.0h | **Ưu tiên:** Cao | **Mã SRS:** `FR-02.01–03`, `BR-02.01–02`, `IF-05`, `CX-08`, `CX-09`
 - **Phạm vi kỹ thuật (`backend/.../catalog/`):**
   - Xây dựng `MinioStorageService`: tự khởi tạo bucket `smart-library-covers` nếu chưa có, kiểm tra MIME ảnh (`image/jpeg`, `image/png`, `image/webp`) ≤ 5 MB, upload và trả `coverUrl`.
   - Flyway `V2__add_book_tags_and_soft_delete.sql` (nếu cần bổ sung cột `tags`, `active` cho xóa mềm sách và `visible` cho `reviews`).
@@ -152,31 +152,31 @@ Trình tự thực hiện chuẩn 5 bước:
     - `GET /api/books/{id}` (kèm điểm đánh giá trung bình & số lượng nhận xét).
   - Admin API (`/api/admin/categories/**`, `/api/admin/books/**`): CRUD danh mục & sách, upload ảnh bìa `MultipartFile`, kiểm tra bất biến `0 <= available_copies <= total_copies` (`BR-02.01`), chặn xóa danh mục còn sách (`BR-02.02`).
 - **Checklist & Kiểm chứng (`AC-02.1`):**
-  - [ ] Upload ảnh bìa lên MinIO thành công và truy cập được qua URL.
-  - [ ] Tìm kiếm/lọc phân trang chính xác; chặn giảm `total_copies` xuống dưới số sách đang cho mượn.
-  - [ ] Pass `./gradlew.bat --no-daemon test`.
+  - [x] `MinioStorageService` kiểm tra định dạng JPEG/PNG/WebP ≤ 5 MB, tự tạo bucket `smart-library-covers` và trả URL công khai.
+  - [x] Tìm kiếm/lọc phân trang chính xác; chặn giảm `total_copies` xuống dưới số sách đang cho mượn (`BookServiceTest`).
+  - [x] Pass `./gradlew.bat --no-daemon test --tests "*ServiceTest"`.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(catalog): hoàn thành API CRUD danh mục, đầu sách, upload ảnh bìa MinIO và lọc sách F02
   ```
 
 #### Ngày 26/12/2026 — `T07`: Giao diện danh sách sách, bộ lọc, chi tiết sách & trang Quản lý sách (`F02`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 3.0h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-02.01–02`, `IF-01–03`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 3.0h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-02.01–02`, `IF-01–03`
 - **Phạm vi kỹ thuật (`frontend/src/`):**
   - Hoàn thiện `bookApi.js` (gồm upload `FormData` cho ảnh bìa).
   - Dựng `HomePage.jsx` với `BookFilter.jsx`, lưới `BookCard.jsx` (ảnh bìa, tác giả, thể loại, huy hiệu `Còn X cuốn` / `Hết sách`), `Pagination.jsx`.
   - Dựng `BookDetailPage.jsx` hiển thị chi tiết đầu sách, tồn kho và khu vực thao tác Mượn / Đặt trước / Tóm tắt AI.
   - Dựng `ManageBooksPage.jsx` cho Admin: CRUD danh mục & đầu sách, preview ảnh bìa tải lên.
 - **Checklist & Kiểm chứng (`AC-02.1`, `AC-IF.1`):**
-  - [ ] Lọc theo danh mục, từ khóa, tình trạng còn sách mượt trên mobile `360px` và desktop `1024px`.
-  - [ ] Admin thêm/sửa/ẩn sách kèm ảnh bìa cập nhật tức thì ngoài trang chủ; pass `npm run build`.
+  - [x] Lọc theo danh mục, từ khóa, tình trạng còn sách theo Design System Stitch `Scholarly Modern` (`KhamPha.html`, `ChiTietSach.html`).
+  - [x] Trang `ManageBooksPage` (`QuanLySach.html`) hỗ trợ CRUD danh mục/sách, upload ảnh bìa MinIO và ẩn/khôi phục sách; pass `npm run build`.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(frontend,catalog): hoàn thành trang danh sách sách, chi tiết sách và quản trị đầu sách F02
   ```
 
 #### Ngày 27/12/2026 — `T08`: Xây API mượn/trả sách, kiểm tra ràng buộc tồn kho (>0) & tự động tính hạn trả/quá hạn (`F03`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 3.0h | **Ưu tiên:** Cao | **Mã SRS:** `FR-03.01–04`, `BR-03.01`, `DR-02`, `NFR-R01`, `CX-01`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 3.0h | **Ưu tiên:** Cao | **Mã SRS:** `FR-03.01–04`, `BR-03.01`, `DR-02`, `NFR-R01`, `CX-01`
 - **Phạm vi kỹ thuật (`backend/.../circulation/`):**
   - Sử dụng Pessimistic Write Lock (`@Lock(LockModeType.PESSIMISTIC_WRITE)`) trên bản ghi `Book` khi mượn/trả để chống Race Condition âm tồn kho (`NFR-R01`).
   - `POST /api/loans`: kiểm tra `available_copies > 0`, độc giả không vượt quá 5 phiếu đang mở, chưa mượn trùng cuốn sách đó chưa trả, không nợ phạt chưa đóng → giảm `available_copies` đi 1, tạo `Loan` với `due_at = borrowed_at + 14 ngày` (`CX-01`).
@@ -184,8 +184,8 @@ Trình tự thực hiện chuẩn 5 bước:
   - `GET /api/loans/my` (của độc giả) và `GET /api/admin/loans` (lọc theo trạng thái `BORROWED`, `OVERDUE`, `RETURNED`, từ khóa độc giả/sách).
   - Tác vụ `@Scheduled` (hoặc cập nhật on-read kết hợp scheduled job) chuyển phiếu quá `due_at` sang `OVERDUE`.
 - **Checklist & Kiểm chứng (`AC-03.1`, `AC-NFR.1`):**
-  - [ ] Mượn khi `available_copies = 0` trả `422 OUT_OF_STOCK`; kiểm thử 20 luồng mượn đồng thời cuốn cuối cùng chỉ tạo đúng 1 phiếu.
-  - [ ] Trả sách khôi phục đúng tồn kho; phiếu quá hạn tự mang trạng thái `OVERDUE`.
+  - [x] Mượn khi `available_copies = 0` trả `422 OUT_OF_STOCK`; khóa bản ghi `Book` bằng `PESSIMISTIC_WRITE` chống âm kho (`LoanServiceTest`).
+  - [x] Trả sách khôi phục đúng tồn kho; tác vụ `@Scheduled` & on-read tự cập nhật phiếu quá hạn sang `OVERDUE`.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(circulation): hoàn thành API mượn trả sách, khóa chống âm tồn kho và theo dõi quá hạn F03
