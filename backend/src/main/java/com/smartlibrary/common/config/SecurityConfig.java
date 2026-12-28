@@ -1,7 +1,5 @@
 package com.smartlibrary.common.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.smartlibrary.common.response.ApiResponse;
 import com.smartlibrary.common.security.JwtAuthenticationFilter;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -31,7 +29,6 @@ import java.nio.charset.StandardCharsets;
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
-    private final ObjectMapper objectMapper;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -61,7 +58,8 @@ public class SecurityConfig {
         response.setStatus(status);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        response.getWriter().write(objectMapper.writeValueAsString(ApiResponse.error(code, message)));
+        String json = "{\"success\":false,\"errorCode\":\"" + code + "\",\"message\":\"" + message + "\"}";
+        response.getWriter().write(json);
     }
 
     @Bean
