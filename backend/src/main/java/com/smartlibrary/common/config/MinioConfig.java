@@ -13,6 +13,7 @@ import org.springframework.context.annotation.Configuration;
 @ConfigurationProperties(prefix = "app.minio")
 public class MinioConfig {
     private String endpoint;
+    private String publicUrl;
     private String accessKey;
     private String secretKey;
     private String bucketName;
