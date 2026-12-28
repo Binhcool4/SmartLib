@@ -1,3 +1,5 @@
+import LoginPage from './LoginPage';
+
 export default function RegisterPage() {
-  return <div>Đăng ký</div>;
+  return <LoginPage initialTab="register" />;
 }

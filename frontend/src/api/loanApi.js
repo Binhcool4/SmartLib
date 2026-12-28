@@ -1,6 +1,9 @@
 import axiosClient from './axiosClient';
 
 export const loanApi = {
-  getMyLoans: () => axiosClient.get('/loans/my'),
-  borrow: (bookId) => axiosClient.post('/loans', { bookId }),
+  getMyLoans: (params) => axiosClient.get('/loans/my', { params }),
+  borrow: (bookId, userId = null) =>
+    axiosClient.post('/loans', userId ? { bookId, userId } : { bookId }),
+  listAdminLoans: (params) => axiosClient.get('/admin/loans', { params }),
+  returnBook: (loanId) => axiosClient.post(`/admin/loans/${loanId}/return`),
 };
