@@ -45,13 +45,13 @@ Trình tự thực hiện chuẩn 5 bước:
 | `T09` | 4 | 2026-12-29 | Circulation — Mượn/Trả (Frontend) | `F03` | 2.5h | `Đã xong` |
 | `T15` | 4 | 2026-12-30 | Analytics & Gợi ý sách (`BE + FE`) | `F06, F07` | 2.5h | `Cần làm` |
 | `T16` | 4 | 2026-12-31 | Catalog — Đánh giá 1–5 sao (`BE + FE`) | `F08` | 2.0h | `Cần làm` |
-| `T17` | 4 | 2027-01-01 | Catalog — Kiểm duyệt đánh giá (Admin) | `F08` | 1.5h | `Cần làm` |
+| `T17` | 4 | 2027-01-01 | Catalog — Kiểm duyệt đánh giá (Thủ thư/Admin) | `F08` | 1.5h | `Cần làm` |
 | `T18` | 4 | 2027-01-02 | Circulation — Đặt trước khi hết kho | `F09` | 2.0h | `Cần làm` |
 | `T20` | 4 | 2027-01-03 | Circulation — API Tự gia hạn mượn | `F10` | 2.0h | `Cần làm` |
 | `T19` | 5 | 2027-01-05 | Circulation — Hàng đợi FIFO khi trả sách | `F09` | 2.0h | `Cần làm` |
-| `T21` | 5 | 2027-01-05 | Circulation — Giao diện Gia hạn (Reader/Admin) | `F10` | 1.5h | `Cần làm` |
+| `T21` | 5 | 2027-01-05 | Circulation — Giao diện Gia hạn (Reader/Thủ thư/Admin) | `F10` | 1.5h | `Cần làm` |
 | `T28` | 5 | 2027-01-06 | Circulation — Tự động tính phạt quá hạn | `F14` | 2.0h | `Cần làm` |
-| `T29` | 5 | 2027-01-07 | Circulation — Quản lý & Thu phạt (Admin) | `F14` | 1.5h | `Cần làm` |
+| `T29` | 5 | 2027-01-07 | Circulation — Quản lý & Thu phạt (Thủ thư/Admin) | `F14` | 1.5h | `Cần làm` |
 | `T13` | 5 | 2027-01-08 | AI — Semantic Search mô tả mơ hồ | `F04` | 2.5h | `Cần làm` |
 | `T14` | 5 | 2027-01-09 | AI — Tóm tắt sách & `SummaryCache` | `F05` | 2.0h | `Cần làm` |
 | `T10` | 5 | 2027-01-10 | QA — Seed Data & Integration Tests luồng chính | `F01–F03` | 2.5h | `Cần làm` |
@@ -60,7 +60,7 @@ Trình tự thực hiện chuẩn 5 bước:
 | `T24` | 6 | 2027-01-12 | AI — Backend Hybrid Search (BM25 + Vector) | `F12` | 2.0h | `Cần làm` |
 | `T25` | 6 | 2027-01-13 | AI — Giao diện `HybridSearchBar` Autocomplete | `F12` | 1.5h | `Cần làm` |
 | `T26` | 6 | 2027-01-13 | AI — API Auto-Tagging gợi ý danh mục & tags | `F13` | 1.5h | `Cần làm` |
-| `T27` | 6 | 2027-01-14 | AI — UI Admin chọn/lưu nhanh Auto-Tagging | `F13` | 1.5h | `Cần làm` |
+| `T27` | 6 | 2027-01-14 | AI — UI Thủ thư/Admin chọn/lưu nhanh Auto-Tagging | `F13` | 1.5h | `Cần làm` |
 | `T11` | 6 | 2027-01-14 | QA — Kiểm thử tổng thể, đồng thời & tối ưu UI | `F01–F14` | 1.5h | `Cần làm` |
 | `T12` | 6 | 2027-01-15 | DevOps — Đóng gói Docker, README & Bàn giao | Toàn hệ thống | 1.5h | `Cần làm` |
 
@@ -211,14 +211,14 @@ Trình tự thực hiện chuẩn 5 bước:
   feat(frontend,circulation): hoàn thành giao diện Phiếu mượn của tôi và trang Quản lý mượn trả F03
   ```
 
-#### Ngày 30/12/2026 — `T15`: Gợi ý sách theo lịch sử mượn (`F06`) & Thống kê/nhắc hạn trên Admin (`F07`)
+#### Ngày 30/12/2026 — `T15`: Gợi ý sách theo lịch sử mượn (`F06`) & Thống kê/nhắc hạn trên Thủ thư/Admin (`F07`)
 - **Trạng thái:** `Cần làm` | **Ước tính:** 2.5h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-07.01–02`, `FR-06.01`, `IF-02`
 - **Phạm vi kỹ thuật (`analytics/`, `ai/` & Frontend):**
   - Backend `analytics/`: `GET /api/admin/analytics/overview` (tổng sách, bản sách đang mượn, quá hạn, chuỗi thống kê lượt mượn/trả theo ngày/tuần/tháng) và `GET /api/admin/analytics/overdue` (danh sách phiếu sắp đến hạn trong 2 ngày & phiếu đã quá hạn).
   - Backend `ai/`: `GET /api/ai/recommendations` phân tích các `category_id` / tác giả từ lịch sử `loans` của độc giả để gợi ý sách chưa mượn; fallback top sách mượn nhiều/đánh giá cao cho khách mới.
-  - Frontend: Hoàn thiện `DashboardPage.jsx` cho Admin và mục **"Gợi ý dành cho bạn"** trên `HomePage.jsx`.
+  - Frontend: Hoàn thiện `DashboardPage.jsx` cho Thủ thư/Admin và mục **"Gợi ý dành cho bạn"** trên `HomePage.jsx`.
 - **Checklist & Kiểm chứng (`AC-07.1`, `AC-06.1`):**
-  - [ ] Dashboard Admin khớp số liệu thực tế và liệt kê đúng các phiếu sắp/quá hạn.
+  - [ ] Dashboard Thủ thư/Admin khớp số liệu thực tế và liệt kê đúng các phiếu sắp/quá hạn.
   - [ ] Mục gợi ý trả sách phù hợp lịch sử mượn và có fallback khi tài khoản mới chưa mượn sách nào.
 - **Mẫu commit tiếng Việt:**
   ```text
@@ -237,13 +237,13 @@ Trình tự thực hiện chuẩn 5 bước:
   feat(catalog): hoàn thành API và giao diện đánh giá 1-5 sao, nhận xét sách F08
   ```
 
-#### Ngày 01/01/2027 — `T17`: Trang kiểm duyệt & ẩn bình luận vi phạm cho Admin (`F08`)
+#### Ngày 01/01/2027 — `T17`: Trang kiểm duyệt & ẩn bình luận vi phạm cho Thủ thư/Admin (`F08`)
 - **Trạng thái:** `Cần làm` | **Ước tính:** 1.5h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-08.02`, `IF-02`
 - **Phạm vi kỹ thuật (`catalog/` & `ManageReviewsPage.jsx`):**
   - Backend: `GET /api/admin/reviews` (lọc theo sách, điểm sao, trạng thái hiển thị) và `PATCH /api/admin/reviews/{id}/visibility` (`visible = true/false`). Chỉ tính điểm trung bình trên các đánh giá có `visible = true`.
-  - Frontend: Hoàn thiện `ManageReviewsPage.jsx` cho phép Admin rà soát và ẩn/hiện bình luận.
+  - Frontend: Hoàn thiện `ManageReviewsPage.jsx` cho phép Thủ thư/Admin rà soát và ẩn/hiện bình luận.
 - **Checklist & Kiểm chứng (`AC-08.1`):**
-  - [ ] Khi Admin ẩn một bình luận vi phạm, bình luận đó biến mất khỏi trang chi tiết sách công khai và điểm sao trung bình được tính lại ngay.
+  - [ ] Khi Thủ thư/Admin ẩn một bình luận vi phạm, bình luận đó biến mất khỏi trang chi tiết sách công khai và điểm sao trung bình được tính lại ngay.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(catalog,admin): hoàn thành chức năng kiểm duyệt và ẩn bình luận vi phạm cho Admin F08
@@ -264,7 +264,7 @@ Trình tự thực hiện chuẩn 5 bước:
 #### Ngày 03/01/2027 — `T20`: API kiểm tra điều kiện gia hạn & cập nhật hạn trả (`F10`)
 - **Trạng thái:** `Cần làm` | **Ước tính:** 2.0h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-10.01`, `BR-10.01`, `CX-02`
 - **Phạm vi kỹ thuật (`backend/.../circulation/`):**
-  - `POST /api/loans/{id}/renew`: kiểm tra chủ sở hữu phiếu (hoặc `ADMIN`), trạng thái đang `BORROWED` và chưa quá `due_at`, `renew_count < 2` (`CX-02`), và đầu sách không có bản ghi `Reservation` nào đang `WAITING`.
+  - `POST /api/loans/{id}/renew`: kiểm tra chủ sở hữu phiếu (hoặc `LIBRARIAN`/`ADMIN`), trạng thái đang `BORROWED` và chưa quá `due_at`, `renew_count < 2` (`CX-02`), và đầu sách không có bản ghi `Reservation` nào đang `WAITING`.
   - Khi hợp lệ: tăng `renew_count` lên 1 và cộng thêm 7 ngày vào `due_at`.
 - **Checklist & Kiểm chứng (`AC-10.1`):**
   - [ ] Gia hạn hợp lệ tối đa 2 lần; trả mã lỗi `422` cụ thể khi đã quá hạn, vượt số lần gia hạn hoặc có người đang đặt trước.
@@ -281,15 +281,15 @@ Trình tự thực hiện chuẩn 5 bước:
 - **Trạng thái:** `Cần làm` | **Ước tính:** 2.0h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-09.02`, `BR-09.01`
 - **Phạm vi kỹ thuật (`circulation/` & Admin UI):**
   - Tích hợp vào `LoanService.returnBook()`: khi có sách trả về, nếu tồn tại hàng đợi `WAITING` của đầu sách đó thì chuyển người đứng đầu (`queue_position` nhỏ nhất) sang `READY_FOR_PICKUP` (giữ chỗ 48h, chưa cộng trả ra tồn kho tự do), đồng thời cập nhật lại thứ tự hàng đợi.
-  - Bổ sung API & tab trên `ManageLoansPage.jsx` cho Admin theo dõi hàng đợi đặt trước và xác nhận giao sách cho người `READY_FOR_PICKUP`.
+  - Bổ sung API & tab trên `ManageLoansPage.jsx` cho Thủ thư/Admin theo dõi hàng đợi đặt trước và xác nhận giao sách cho người `READY_FOR_PICKUP`.
 - **Checklist & Kiểm chứng (`AC-09.1`):**
-  - [ ] Hai độc giả A, B đặt trước → khi C trả sách, A tự động chuyển sang `READY_FOR_PICKUP` và chỉ A (hoặc Admin giao cho A) mượn được bản giữ chỗ đó.
+  - [ ] Hai độc giả A, B đặt trước → khi C trả sách, A tự động chuyển sang `READY_FOR_PICKUP` và chỉ A (hoặc Thủ thư/Admin giao cho A) mượn được bản giữ chỗ đó.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(circulation): hoàn thiện luồng ưu tiên hàng đợi đặt trước FIFO khi sách được trả về F09
   ```
 
-#### Ngày 05/01/2027 (Buổi 2) — `T21`: UI tự gia hạn mượn sách cho Độc giả & hỗ trợ gia hạn cho Admin (`F10`)
+#### Ngày 05/01/2027 (Buổi 2) — `T21`: UI tự gia hạn mượn sách cho Độc giả & hỗ trợ gia hạn cho Thủ thư/Admin (`F10`)
 - **Trạng thái:** `Cần làm` | **Ước tính:** 1.5h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-10.01`, `IF-01–02`
 - **Phạm vi kỹ thuật (`frontend/src/`):**
   - Bổ sung nút **Gia hạn (+7 ngày)** kèm hiển thị số lượt đã gia hạn (`renewCount/2`) trên `MyLoansPage.jsx` và `ManageLoansPage.jsx`.
@@ -313,13 +313,13 @@ Trình tự thực hiện chuẩn 5 bước:
   feat(circulation): hoàn thành tự động tính tiền phạt quá hạn và kiểm soát công nợ độc giả F14
   ```
 
-#### Ngày 07/01/2027 — `T29`: Chức năng xác nhận thanh toán & lưu lịch sử thu phạt quá hạn cho Admin (`F14`)
+#### Ngày 07/01/2027 — `T29`: Chức năng xác nhận thanh toán & lưu lịch sử thu phạt quá hạn cho Thủ thư/Admin (`F14`)
 - **Trạng thái:** `Cần làm` | **Ước tính:** 1.5h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-14.02`, `IF-02–03`
 - **Phạm vi kỹ thuật (`circulation/` & `ManageFinesPage.jsx`):**
   - Backend: `GET /api/admin/fines` (lọc `paid = false/true`, tìm theo độc giả), `POST /api/admin/fines/{id}/pay` (đánh dấu `paid = true`, lưu `paid_at`).
   - Frontend: Hoàn thiện `ManageFinesPage.jsx` hiển thị tổng tiền phạt chưa thu, lịch sử thu phạt và nút **Xác nhận đã thu**.
 - **Checklist & Kiểm chứng (`AC-14.1`):**
-  - [ ] Sau khi Admin bấm xác nhận thu phạt, trạng thái chuyển sang `Đã thanh toán` và độc giả mượn lại được sách mới bình thường.
+  - [ ] Sau khi Thủ thư/Admin bấm xác nhận thu phạt, trạng thái chuyển sang `Đã thanh toán` và độc giả mượn lại được sách mới bình thường.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(circulation,admin): hoàn thành API và trang quản lý, xác nhận thu phạt quá hạn F14
@@ -352,7 +352,7 @@ Trình tự thực hiện chuẩn 5 bước:
 #### Ngày 10/01/2027 — `T10`: Tạo dữ liệu mẫu (`seed_data.sql`) & kiểm thử tích hợp các luồng chính (`F01–F03`, `F09–F10`, `F14`)
 - **Trạng thái:** `Cần làm` | **Ước tính:** 2.5h | **Ưu tiên:** Cao | **Mã SRS:** `AC-01.1..AC-03.1`, `AC-09.1`, `AC-10.1`, `AC-14.1`, `AC-NFR.1`
 - **Phạm vi kỹ thuật (`scripts/seed_data.sql` & `backend/src/test/`):**
-  - Mở rộng `scripts/seed_data.sql` phong phú (tài khoản Admin & nhiều Độc giả, 8+ danh mục, 25+ đầu sách đa lĩnh vực, phiếu đang mượn/quá hạn/đã trả, hàng đợi đặt trước, đánh giá mẫu).
+  - Mở rộng `scripts/seed_data.sql` phong phú (tài khoản `ADMIN`, `LIBRARIAN` & nhiều `READER`, 8+ danh mục, 25+ đầu sách đa lĩnh vực, phiếu đang mượn/quá hạn/đã trả, hàng đợi đặt trước, đánh giá mẫu).
   - Bổ sung bộ JUnit 5 Integration Tests kiểm chứng phân quyền JWT, bất biến tồn kho, chống race condition 20 luồng mượn đồng thời, hàng đợi FIFO, điều kiện gia hạn và công thức phạt.
 - **Checklist & Kiểm chứng:**
   - [ ] Dữ liệu seed nạp sạch, phục vụ tốt mọi kịch bản demo; toàn bộ integration tests Backend xanh 100%.
@@ -414,7 +414,7 @@ Trình tự thực hiện chuẩn 5 bước:
 #### Ngày 13/01/2027 (Buổi 2) — `T26`: Tích hợp AI Auto-Tagging tự động gợi ý thể loại và tags từ tên/mô tả sách (`F13`)
 - **Trạng thái:** `Cần làm` | **Ước tính:** 1.5h | **Ưu tiên:** Thấp | **Mã SRS:** `FR-13.01`, `IF-06`
 - **Phạm vi kỹ thuật (`backend/.../ai/`):**
-  - `POST /api/ai/books/auto-tag` (chỉ cho `ADMIN`): nhận `title`, `author`, `description` cùng danh sách `categories` hiện có trong DB → gọi LLM (hoặc bộ phân loại từ khóa dự phòng khi không có API key) trả về `suggestedCategoryId`, `suggestedCategoryName` và mảng 3–6 `suggestedTags`.
+  - `POST /api/ai/books/auto-tag` (chỉ cho `LIBRARIAN`/`ADMIN`): nhận `title`, `author`, `description` cùng danh sách `categories` hiện có trong DB → gọi LLM (hoặc bộ phân loại từ khóa dự phòng khi không có API key) trả về `suggestedCategoryId`, `suggestedCategoryName` và mảng 3–6 `suggestedTags`.
 - **Checklist & Kiểm chứng (`AC-13.1`):**
   - [ ] Gợi ý đúng danh mục có sẵn trong hệ thống và danh sách tags chuẩn hóa ngắn gọn.
 - **Mẫu commit tiếng Việt:**
@@ -422,12 +422,12 @@ Trình tự thực hiện chuẩn 5 bước:
   feat(ai): hoàn thành API AI Auto-Tagging tự động gợi ý thể loại và từ khóa sách F13
   ```
 
-#### Ngày 14/01/2027 (Buổi 1) — `T27`: UI cho Admin chọn, chỉnh sửa và lưu nhanh thể loại/tags gợi ý (`F13`)
+#### Ngày 14/01/2027 (Buổi 1) — `T27`: UI cho Thủ thư/Admin chọn, chỉnh sửa và lưu nhanh thể loại/tags gợi ý (`F13`)
 - **Trạng thái:** `Cần làm` | **Ước tính:** 1.5h | **Ưu tiên:** Thấp | **Mã SRS:** `FR-13.01`, `IF-02`
 - **Phạm vi kỹ thuật (`frontend/src/pages/admin/ManageBooksPage.jsx`):**
-  - Thêm nút **"Gợi ý Thể loại & Tags bằng AI"** ngay trên form Thêm/Sửa đầu sách: tự động chọn danh mục đề xuất và hiển thị các tag dưới dạng chips cho phép Admin thêm/xóa/sửa trước khi bấm Lưu.
+  - Thêm nút **"Gợi ý Thể loại & Tags bằng AI"** ngay trên form Thêm/Sửa đầu sách: tự động chọn danh mục đề xuất và hiển thị các tag dưới dạng chips cho phép Thủ thư/Admin thêm/xóa/sửa trước khi bấm Lưu.
 - **Checklist & Kiểm chứng (`AC-13.1`):**
-  - [ ] Admin bấm gợi ý AI → chỉnh sửa tag → lưu vào đầu sách và dùng các tag đó tìm kiếm lại được ngay trên `HybridSearchBar`.
+  - [ ] Thủ thư/Admin bấm gợi ý AI → chỉnh sửa tag → lưu vào đầu sách và dùng các tag đó tìm kiếm lại được ngay trên `HybridSearchBar`.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(frontend,admin): tích hợp giao diện gợi ý và chỉnh sửa nhanh AI Auto-Tagging trên form Quản lý sách F13
@@ -451,7 +451,7 @@ Trình tự thực hiện chuẩn 5 bước:
 - **Trạng thái:** `Cần làm` | **Ước tính:** 1.5h | **Ưu tiên:** Cao | **Mã SRS:** Bàn giao cuối kỳ
 - **Phạm vi kỹ thuật (`deployments/`, `README.md`, `docs/`):**
   - Kiểm chứng chạy mới hoàn toàn `docker compose -f deployments/docker-compose.yml up -d --build` (MySQL 8.0 + Flyway + Seed data + MinIO bucket + Backend + Frontend).
-  - Cập nhật hoàn chỉnh `README.md` (kiến trúc, danh sách 14 tính năng, ảnh chụp màn hình minh họa, tài khoản demo Admin/Độc giả, hướng dẫn chạy Docker & Local), đối chiếu lần cuối ma trận truy vết Phụ lục A của `SRS-SLMS-v1.2`.
+  - Cập nhật hoàn chỉnh `README.md` (kiến trúc, danh sách 14 tính năng, ảnh chụp màn hình minh họa, tài khoản demo 3 vai trò `READER`/`LIBRARIAN`/`ADMIN`, hướng dẫn chạy Docker & Local), đối chiếu lần cuối ma trận truy vết Phụ lục A của `SRS-SLMS-v1.2`.
 - **Checklist & Kiểm chứng:**
   - [ ] Toàn bộ 4 container khởi động khỏe mạnh, chạy trọn luồng demo từ A–Z.
   - [ ] Tài liệu `SRS`, `Excel kế hoạch`, `ARCHITECTURE.md`, `DAILY_WORK_PLAN.md` và `README.md` đồng bộ 100% trên GitHub `main`.
