@@ -41,7 +41,7 @@ Trình tự thực hiện chuẩn 5 bước:
 | `T06` | 3 | 2026-12-24 | Catalog & MinIO (Backend) | `F02` | 3.0h | `Đã xong` |
 | `T07` | 3 | 2026-12-26 | Catalog (Frontend) | `F02` | 3.0h | `Đã xong` |
 | `T08` | 3 | 2026-12-27 | Circulation — Mượn/Trả (Backend) | `F03` | 3.0h | `Đã xong` |
-| `T09` | 4 | 2026-12-29 | Circulation — Mượn/Trả (Frontend) | `F03` | 2.5h | `Cần làm` |
+| `T09` | 4 | 2026-12-29 | Circulation — Mượn/Trả (Frontend) | `F03` | 2.5h | `Đã xong` |
 | `T15` | 4 | 2026-12-30 | Analytics & Gợi ý sách (`BE + FE`) | `F06, F07` | 2.5h | `Cần làm` |
 | `T16` | 4 | 2026-12-31 | Catalog — Đánh giá 1–5 sao (`BE + FE`) | `F08` | 2.0h | `Cần làm` |
 | `T17` | 4 | 2027-01-01 | Catalog — Kiểm duyệt đánh giá (Admin) | `F08` | 1.5h | `Cần làm` |
@@ -196,13 +196,14 @@ Trình tự thực hiện chuẩn 5 bước:
 ### TUẦN 4: UI Mượn/Trả (`F03`), Thống kê (`F07`), Đánh giá (`F08`), Đặt trước (`F09`) & Gia hạn (`F10`)
 
 #### Ngày 29/12/2026 — `T09`: Giao diện quản lý phiếu mượn, trả sách & lịch sử mượn của độc giả (`F03`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 2.5h | **Ưu tiên:** Cao | **Mã SRS:** `FR-03.03–04`, `IF-01–03`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 2.5h | **Ưu tiên:** Cao | **Mã SRS:** `FR-03.03–04`, `IF-01–03`
 - **Phạm vi kỹ thuật (`frontend/src/`):**
   - Hoàn thiện `loanApi.js`, tích hợp nút **Mượn sách** trên `BookDetailPage.jsx`.
   - Dựng `MyLoansPage.jsx`: tab lọc `Đang mượn`, `Quá hạn`, `Đã trả`, hiển thị hạn trả `dd/MM/yyyy` và cảnh báo màu/nhãn khi sắp hoặc quá hạn.
   - Dựng `ManageLoansPage.jsx` cho Admin: tìm kiếm phiếu mượn, tạo phiếu mượn tại quầy và nút xác nhận **Trả sách**.
 - **Checklist & Kiểm chứng (`AC-03.1`, `AC-IF.1`):**
-  - [ ] Độc giả mượn sách → số lượng tồn trên UI giảm ngay → xem được trong `Phiếu mượn của tôi` → Admin bấm Trả sách hoàn kho chính xác.
+  - [x] Độc giả mượn sách → số lượng tồn trên UI giảm ngay → xem được trong `Phiếu mượn của tôi` (có cảnh báo `Sắp đến hạn` / `Quá hạn`) → Admin bấm Trả sách hoàn kho chính xác.
+  - [x] Hoàn thiện `ManageLoansPage.jsx` hỗ trợ lọc trạng thái, tìm kiếm, lập phiếu mượn tại quầy và xác nhận trả sách; pass `npm run build`.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(frontend,circulation): hoàn thành giao diện Phiếu mượn của tôi và trang Quản lý mượn trả F03

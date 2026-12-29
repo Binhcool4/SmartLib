@@ -7,6 +7,12 @@ import { LOAN_STATUS_META } from '../../utils/constants';
 import Loading from '../../components/common/Loading';
 import Pagination from '../../components/common/Pagination';
 
+function getDaysRemaining(dueAt) {
+  if (!dueAt) return null;
+  const diffMs = new Date(dueAt).getTime() - Date.now();
+  return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+}
+
 export default function MyLoansPage() {
   const [loansPage, setLoansPage] = useState({ content: [], totalPages: 0, number: 0 });
   const [status, setStatus] = useState('');
@@ -36,7 +42,7 @@ export default function MyLoansPage() {
       <div>
         <h1 className="font-headline text-3xl font-bold text-on-surface">Phiếu mượn của tôi</h1>
         <p className="mt-1 text-sm text-on-surface-variant">
-          Theo dõi lịch sử mượn sách, hạn trả và tình trạng từng phiếu mượn.
+          Theo dõi lịch sử mượn sách, hạn trả và cảnh báo sắp/quá hạn cho từng phiếu mượn.
         </p>
       </div>
 
@@ -103,6 +109,9 @@ export default function MyLoansPage() {
                     label: loan.status,
                     className: 'bg-surface-container text-on-surface',
                   };
+                  const daysLeft = getDaysRemaining(loan.dueAt);
+                  const isDueSoon = loan.status === 'BORROWED' && daysLeft !== null && daysLeft >= 0 && daysLeft <= 2;
+
                   return (
                     <tr key={loan.id} className="hover:bg-surface-low/50">
                       <td className="px-4 py-3">
@@ -115,7 +124,17 @@ export default function MyLoansPage() {
                         <p className="text-xs text-on-surface-variant">{loan.bookAuthor}</p>
                       </td>
                       <td className="px-4 py-3 font-mono text-xs tabular-nums">{formatDate(loan.borrowedAt)}</td>
-                      <td className="px-4 py-3 font-mono text-xs font-semibold tabular-nums">{formatDate(loan.dueAt)}</td>
+                      <td className="px-4 py-3">
+                        <p className="font-mono text-xs font-semibold tabular-nums">{formatDate(loan.dueAt)}</p>
+                        {isDueSoon && (
+                          <p className="mt-0.5 text-xs font-semibold text-tertiary">
+                            Sắp đến hạn ({daysLeft === 0 ? 'hôm nay' : `còn ${daysLeft} ngày`})
+                          </p>
+                        )}
+                        {loan.status === 'OVERDUE' && (
+                          <p className="mt-0.5 text-xs font-semibold text-error">Đã quá hạn trả</p>
+                        )}
+                      </td>
                       <td className="px-4 py-3 font-mono text-xs tabular-nums">{formatDate(loan.returnedAt)}</td>
                       <td className="px-4 py-3">
                         <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${meta.className}`}>
