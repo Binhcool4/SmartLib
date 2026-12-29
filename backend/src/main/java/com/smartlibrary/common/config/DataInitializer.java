@@ -56,6 +56,17 @@ public class DataInitializer implements ApplicationRunner {
             }
         }
 
+        if (!userRepository.existsByEmailIgnoreCase("librarian@smartlib.local")) {
+            userRepository.save(User.builder()
+                    .email("librarian@smartlib.local")
+                    .fullName("Lê Thị Thủ Thư")
+                    .passwordHash(passwordEncoder.encode("Librarian@123"))
+                    .role("LIBRARIAN")
+                    .active(true)
+                    .build());
+            log.info("Da khoi tao tai khoan LIBRARIAN mac dinh: librarian@smartlib.local");
+        }
+
         if (!userRepository.existsByEmailIgnoreCase("reader@smartlib.local")) {
             userRepository.save(User.builder()
                     .email("reader@smartlib.local")

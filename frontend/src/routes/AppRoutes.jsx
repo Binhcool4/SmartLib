@@ -28,7 +28,7 @@ export default function AppRoutes() {
           <Route
             path="/my-loans"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['READER']}>
                 <MyLoansPage />
               </ProtectedRoute>
             }
@@ -36,7 +36,7 @@ export default function AppRoutes() {
           <Route
             path="/my-reservations"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={['READER']}>
                 <MyReservationsPage />
               </ProtectedRoute>
             }
@@ -46,7 +46,7 @@ export default function AppRoutes() {
         <Route
           path="/admin"
           element={
-            <ProtectedRoute allowedRoles={['ADMIN']}>
+            <ProtectedRoute allowedRoles={['LIBRARIAN', 'ADMIN']}>
               <AdminLayout />
             </ProtectedRoute>
           }
@@ -56,7 +56,14 @@ export default function AppRoutes() {
           <Route path="loans" element={<ManageLoansPage />} />
           <Route path="fines" element={<ManageFinesPage />} />
           <Route path="reviews" element={<ManageReviewsPage />} />
-          <Route path="users" element={<ManageUsersPage />} />
+          <Route
+            path="users"
+            element={
+              <ProtectedRoute allowedRoles={['ADMIN']}>
+                <ManageUsersPage />
+              </ProtectedRoute>
+            }
+          />
         </Route>
       </Routes>
     </BrowserRouter>

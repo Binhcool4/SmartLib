@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { ROLE_LABELS } from '../../utils/constants';
+import { ROLE_BADGE_CLASSES, ROLE_LABELS } from '../../utils/constants';
 import ProfileModal from './ProfileModal';
 
 export default function Navbar() {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isReader, isAdmin, isStaff, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -55,20 +55,25 @@ export default function Navbar() {
               <NavLink to="/" end className={navLinkClass}>
                 Khám phá
               </NavLink>
-              {user && (
+              {isReader && (
                 <NavLink to="/my-loans" className={navLinkClass}>
                   Phiếu mượn
                 </NavLink>
               )}
-              {isAdmin && (
+              {isStaff && (
                 <>
                   <NavLink to="/admin/books" className={navLinkClass}>
                     Quản lý sách
                   </NavLink>
-                  <NavLink to="/admin/users" className={navLinkClass}>
-                    Quản trị hệ thống
+                  <NavLink to="/admin/loans" className={navLinkClass}>
+                    Quản lý mượn trả
                   </NavLink>
                 </>
+              )}
+              {isAdmin && (
+                <NavLink to="/admin/users" className={navLinkClass}>
+                  Quản trị hệ thống
+                </NavLink>
               )}
             </nav>
           </div>
@@ -100,7 +105,7 @@ export default function Navbar() {
                 >
                   <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
                     <span className="material-symbols-outlined text-base" aria-hidden="true">
-                      {isAdmin ? 'badge' : 'person'}
+                      {isAdmin ? 'admin_panel_settings' : isStaff ? 'badge' : 'person'}
                     </span>
                   </span>
                   <span className="hidden max-w-[140px] truncate text-sm font-semibold text-on-surface sm:inline">
@@ -108,9 +113,7 @@ export default function Navbar() {
                   </span>
                   <span
                     className={`hidden rounded-full px-2.5 py-0.5 text-xs font-semibold sm:inline ${
-                      isAdmin
-                        ? 'bg-surface-container text-primary'
-                        : 'bg-secondary-container text-on-secondary-container'
+                      ROLE_BADGE_CLASSES[user.role] || 'bg-secondary-container text-on-secondary-container'
                     }`}
                   >
                     {ROLE_LABELS[user.role] || user.role}
@@ -137,14 +140,16 @@ export default function Navbar() {
                       >
                         Khám phá
                       </Link>
-                      <Link
-                        to="/my-loans"
-                        onClick={() => setMenuOpen(false)}
-                        className="rounded px-3 py-2 text-sm text-on-surface hover:bg-surface-low"
-                      >
-                        Phiếu mượn của tôi
-                      </Link>
-                      {isAdmin && (
+                      {isReader && (
+                        <Link
+                          to="/my-loans"
+                          onClick={() => setMenuOpen(false)}
+                          className="rounded px-3 py-2 text-sm text-on-surface hover:bg-surface-low"
+                        >
+                          Phiếu mượn của tôi
+                        </Link>
+                      )}
+                      {isStaff && (
                         <>
                           <Link
                             to="/admin/books"
@@ -154,13 +159,22 @@ export default function Navbar() {
                             Quản lý sách
                           </Link>
                           <Link
-                            to="/admin/users"
+                            to="/admin/loans"
                             onClick={() => setMenuOpen(false)}
                             className="rounded px-3 py-2 text-sm text-on-surface hover:bg-surface-low"
                           >
-                            Quản trị hệ thống
+                            Quản lý mượn trả
                           </Link>
                         </>
+                      )}
+                      {isAdmin && (
+                        <Link
+                          to="/admin/users"
+                          onClick={() => setMenuOpen(false)}
+                          className="rounded px-3 py-2 text-sm text-on-surface hover:bg-surface-low"
+                        >
+                          Quản trị hệ thống
+                        </Link>
                       )}
                     </div>
                     <button

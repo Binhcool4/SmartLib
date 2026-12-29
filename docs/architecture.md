@@ -16,7 +16,7 @@ Theo SRS §2.2–2.3 (1 đơn vị thư viện, 1 cơ sở dữ liệu quan hệ
 
 ```mermaid
 flowchart TD
-    Browser["Trình duyệt Độc giả / Thủ thư–Admin (React 18 + Vite SPA)"]
+    Browser["Trình duyệt Độc giả / Thủ thư / Admin (React 18 + Vite SPA)"]
     Frontend["Frontend Container (Nginx :80 / Vite :5173)"]
     Backend["Backend Modular Monolith (Spring Boot 4.2 + Gradle :8080)"]
     MySQL[("MySQL 8.0 (smart_library - 9 bảng Flyway)")]
@@ -46,7 +46,7 @@ flowchart TD
 - **`deployments/docker-compose.yml`** — Khởi chạy đồng bộ 4 dịch vụ `mysql` (kèm healthcheck), `minio`, `backend`, `frontend`.
 - **`.github/workflows/ci.yml`** — Pipeline GitHub Actions tự động kiểm tra build Backend (Gradle + JDK 21) và Frontend (Node 20 + Vite) trên mỗi `push` / `pull_request` vào `main` và `develop`.
 - **`docs/`** — Bộ tài liệu kỹ thuật & quản lý: `ARCHITECTURE.md`, `DAILY_WORK_PLAN.md`, `erd.md`, `api-spec.md`.
-- **`scripts/seed_data.sql`** — Dữ liệu khởi tạo mẫu (tài khoản `ADMIN`/`READER`, danh mục, đầu sách).
+- **`scripts/seed_data.sql`** — Dữ liệu khởi tạo mẫu (tài khoản `ADMIN`/`LIBRARIAN`/`READER`, danh mục, đầu sách).
 
 ---
 
@@ -58,9 +58,9 @@ Mỗi module nghiệp vụ bên trong `com.smartlibrary` tuân thủ cấu trúc
 | Gói (Package) | Mã SRS | Vai trò nghiệp vụ theo SRS v1.2 | Trạng thái hiện tại |
 | --- | :---: | --- | --- |
 | `common` | `COMMON` | `SecurityConfig`, `JwtConfig`, `MinioConfig`, `CorsConfig`, `GlobalExceptionHandler`, bọc phản hồi chuẩn `ApiResponse<T>` (`IF-04`) và `DateTimeUtil`. | `T03` đã dựng khung cấu hình chuẩn & compile sạch. |
-| `identity` | `IAM` | Đăng ký, đăng nhập JWT, quản lý hồ sơ cá nhân, phân quyền RBAC (`READER`, `ADMIN`) và khóa/mở khóa tài khoản — **`F01`**. | Đã có khung `User`, `UserRepository`, `AuthService`, `AuthController`. Triển khai chi tiết tại `T04`. |
-| `catalog` | `CAT` | Quản lý danh mục (`Category`), đầu sách (`Book`), upload ảnh bìa lên MinIO, tìm kiếm/lọc cơ bản, đánh giá 1–5 sao & kiểm duyệt bình luận (`Review`) — **`F02`, `F08`**. | Đã có khung 4 tầng cho `Book` & `Category`. Triển khai chi tiết tại `T06`, `T16`, `T17`. |
-| `circulation` | `CIRC` | Mượn/trả sách (`Loan`), kiểm soát bất biến tồn kho (`0 <= available_copies <= total_copies`), đặt trước hàng đợi `FIFO` (`Reservation`), tự gia hạn trực tuyến và tự động tính/thu phạt quá hạn (`Fine`) — **`F03`, `F09`, `F10`, `F14`**. | Đã có khung 4 tầng cho `Loan`. Triển khai chi tiết tại `T08`, `T18–T20`, `T28–T29`. |
+| `identity` | `IAM` | Đăng ký, đăng nhập JWT, quản lý hồ sơ cá nhân, phân quyền RBAC 3 vai trò tách biệt (`READER`, `LIBRARIAN`, `ADMIN`), tạo tài khoản Thủ thư (`POST /api/admin/users`) và khóa/mở khóa tài khoản — **`F01`**. | Đã hoàn thành (`T04`, cập nhật tách 3 vai trò ngày 29/12/2026). |
+| `catalog` | `CAT` | Quản lý danh mục (`Category`), đầu sách (`Book`), upload ảnh bìa lên MinIO, tìm kiếm/lọc cơ bản (`LIBRARIAN`/`ADMIN`), đánh giá 1–5 sao & kiểm duyệt bình luận (`Review`) — **`F02`, `F08`**. | Đã hoàn thành CRUD & MinIO (`T06`). Triển khai đánh giá tại `T16`, `T17`. |
+| `circulation` | `CIRC` | Mượn/trả sách (`Loan`), **chỉ `READER` được phép mượn sách** (`LIBRARIAN`/`ADMIN` không tự mượn, chỉ lập phiếu hộ Độc giả), kiểm soát bất biến tồn kho (`0 <= available_copies <= total_copies`), đặt trước hàng đợi `FIFO` (`Reservation`), tự gia hạn và tự động tính/thu phạt quá hạn (`Fine`) — **`F03`, `F09`, `F10`, `F14`**. | Đã hoàn thành mượn/trả & chặn nhân viên tự mượn (`T08`, 29/12/2026). Triển khai tiếp tại `T18–T20`, `T28–T29`. |
 | `ai` | `AI` | Sinh vector `BookEmbedding`, Semantic Search (**`F04`**), tóm tắt sách có `SummaryCache` (**`F05`**), gợi ý theo lịch sử mượn (**`F06`**), RAG Chatbot trích dẫn sách (**`F11`**), Hybrid Search + Autocomplete (**`F12`**) và Auto-Tagging (**`F13`**). | Đã có khung `SummaryCache`, `AiService`, `AiController`. Triển khai tại `T13–T15`, `T22–T27`. |
 | `analytics` | `ANL` | Tổng hợp thống kê lượt mượn/trả theo ngày/tuần/tháng và trích xuất danh sách phiếu sắp đến hạn / đã quá hạn trên giao diện Admin — **`F07`**. | Đã có khung `AnalyticsOverviewDto`, `AnalyticsService`, `AnalyticsController`. Hoàn thiện tại `T15`. |
 
@@ -69,8 +69,8 @@ Mỗi module nghiệp vụ bên trong `com.smartlibrary` tuân thủ cấu trúc
 ## 4. Phân tầng Frontend (`frontend/src`)
 
 - **`src/api/`**: `axiosClient.js` tự động đính kèm header `Authorization: Bearer <token>` từ `localStorage`; tách riêng từng client theo module: `authApi.js`, `bookApi.js`, `loanApi.js`, `aiApi.js`, `analyticsApi.js`.
-- **`src/context/AuthContext.jsx`**: Lưu trữ trạng thái phiên đăng nhập (`user`, `login`, `logout`) và vai trò (`READER` / `ADMIN`).
-- **`src/layouts/`**: Tách biệt `ReaderLayout.jsx` (Navbar, nội dung chính, Footer, hỗ trợ mobile `360px+`) và `AdminLayout.jsx` (Sidebar điều hướng quản trị màn hình `1024px+`).
+- **`src/context/AuthContext.jsx`**: Lưu trữ trạng thái phiên đăng nhập (`user`, `login`, `logout`) và cờ vai trò (`isReader`, `isLibrarian`, `isAdmin`, `isStaff`).
+- **`src/layouts/`**: Tách biệt `ReaderLayout.jsx` (Navbar, nội dung chính, Footer, hỗ trợ mobile `360px+` — ẩn nút mượn sách và tab `Phiếu mượn` đối với `LIBRARIAN`/`ADMIN`) và `AdminLayout.jsx` (Sidebar nghiệp vụ cho `LIBRARIAN`/`ADMIN`; mục `Quản lý người dùng` chỉ hiện cho `ADMIN`).
 - **`src/components/`**:
   - `common/`: `Navbar`, `Sidebar`, `Footer`, `ProtectedRoute`, `Pagination`, `Loading`.
   - `book/`: `BookCard`, `BookFilter`, `ReviewSection` (`F08`), `AiSummaryModal` (`F05`).
@@ -79,7 +79,9 @@ Mỗi module nghiệp vụ bên trong `com.smartlibrary` tuân thủ cấu trúc
   - `auth/`: `LoginPage.jsx`, `RegisterPage.jsx` (`T05`).
   - `reader/`: `HomePage.jsx`, `BookDetailPage.jsx`, `MyLoansPage.jsx`, `MyReservationsPage.jsx` (`T07`, `T09`, `T18`, `T21`).
   - `admin/`: `DashboardPage.jsx`, `ManageBooksPage.jsx`, `ManageLoansPage.jsx`, `ManageFinesPage.jsx`, `ManageReviewsPage.jsx`, `ManageUsersPage.jsx` (`T05`, `T07`, `T09`, `T15`, `T17`, `T27`, `T29`).
-- **`src/routes/AppRoutes.jsx`** & **`src/utils/`**: Định tuyến tập trung có bảo vệ route và tiện ích định dạng ngày giờ tiếng Việt `dd/MM/yyyy` (`formatDate.js`), hằng số vai trò (`constants.js`).
+- **`src/routes/AppRoutes.jsx`** & **`src/utils/`**: Định tuyến tập trung có bảo vệ route (`/my-loans`, `/my-reservations` chỉ `READER`; `/admin`, `/admin/books`, `/admin/loans`, `/admin/fines`, `/admin/reviews` cho `LIBRARIAN`/`ADMIN`; `/admin/users` chỉ `ADMIN`) và tiện ích định dạng ngày giờ tiếng Việt `dd/MM/yyyy` (`formatDate.js`), hằng số vai trò (`constants.js`).
+- `POST /api/admin/users` (`ADMIN` only) & `ManageUsersPage.jsx`: tạo tài khoản Thủ thư mới (`role = LIBRARIAN`).
+- `GET /api/admin/loans/readers` (`LIBRARIAN` / `ADMIN`): tra cứu danh sách Độc giả đang hoạt động khi lập phiếu mượn tại quầy.
 
 ---
 

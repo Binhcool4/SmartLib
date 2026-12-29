@@ -38,9 +38,23 @@ public class LoanService {
     private final UserService userService;
 
     @Transactional
-    public LoanDto borrowBook(Long actorUserId, boolean isAdmin, CreateLoanRequest request) {
-        Long borrowerId = (isAdmin && request.getUserId() != null) ? request.getUserId() : actorUserId;
+    public LoanDto borrowBook(Long actorUserId, boolean isStaff, CreateLoanRequest request) {
+        if (isStaff && request.getUserId() == null) {
+            throw BusinessException.forbidden(
+                    "STAFF_CANNOT_BORROW",
+                    "Tài khoản Thủ thư và Admin không sử dụng chức năng tự mượn sách. Vui lòng chọn một Độc giả để lập phiếu mượn"
+            );
+        }
+
+        Long borrowerId = isStaff ? request.getUserId() : actorUserId;
         User borrower = userService.findByIdOrThrow(borrowerId);
+
+        if (!"READER".equalsIgnoreCase(borrower.getRole())) {
+            throw BusinessException.unprocessable(
+                    "TARGET_MUST_BE_READER",
+                    "Chỉ tài khoản Độc giả (READER) mới được phép mượn sách"
+            );
+        }
 
         if (!borrower.isActive()) {
             throw BusinessException.forbidden("ACCOUNT_INACTIVE", "Tài khoản độc giả đang bị khóa, không thể mượn sách");

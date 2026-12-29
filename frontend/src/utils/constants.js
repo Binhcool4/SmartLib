@@ -1,11 +1,19 @@
 export const ROLES = {
   ADMIN: 'ADMIN',
+  LIBRARIAN: 'LIBRARIAN',
   READER: 'READER',
 };
 
 export const ROLE_LABELS = {
-  ADMIN: 'Thủ thư / Admin',
+  ADMIN: 'Quản trị viên',
+  LIBRARIAN: 'Thủ thư',
   READER: 'Độc giả',
+};
+
+export const ROLE_BADGE_CLASSES = {
+  ADMIN: 'bg-surface-container text-primary',
+  LIBRARIAN: 'bg-amber-100 text-tertiary',
+  READER: 'bg-secondary-container text-on-secondary-container',
 };
 
 export const LOAN_STATUS_META = {

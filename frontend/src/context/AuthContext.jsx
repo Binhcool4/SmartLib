@@ -81,11 +81,26 @@ export function AuthProvider({ children }) {
     return profile;
   }, []);
 
+  const isReader = user?.role === 'READER';
+  const isLibrarian = user?.role === 'LIBRARIAN';
   const isAdmin = user?.role === 'ADMIN';
+  const isStaff = isAdmin || isLibrarian;
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, isAdmin, login, register, logout, refreshProfile, updateProfile }}
+      value={{
+        user,
+        loading,
+        isReader,
+        isLibrarian,
+        isAdmin,
+        isStaff,
+        login,
+        register,
+        logout,
+        refreshProfile,
+        updateProfile,
+      }}
     >
       {children}
     </AuthContext.Provider>

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { loanApi } from '../../api/loanApi';
 import { bookApi } from '../../api/bookApi';
-import { authApi } from '../../api/authApi';
 import { getErrorMessage } from '../../api/axiosClient';
 import { formatDate } from '../../utils/formatDate';
 import { LOAN_STATUS_META } from '../../utils/constants';
@@ -69,7 +68,7 @@ export default function ManageLoansPage() {
     setCreateOpen(true);
     try {
       const [usersRes, booksRes] = await Promise.all([
-        authApi.listUsers({ role: 'READER', active: true, page: 0, size: 100 }),
+        loanApi.listReaders({ page: 0, size: 100 }),
         bookApi.getAll({ availableOnly: true, page: 0, size: 100 }),
       ]);
       setReaders(usersRes.data?.data?.content || []);

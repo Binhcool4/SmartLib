@@ -33,19 +33,21 @@ public class LoanController {
             @AuthenticationPrincipal CustomUserPrincipal principal,
             @Valid @RequestBody CreateLoanRequest request
     ) {
-        boolean isAdmin = "ADMIN".equalsIgnoreCase(principal.getRole());
-        LoanDto loan = loanService.borrowBook(principal.getId(), isAdmin, request);
+        boolean isStaff = "ADMIN".equalsIgnoreCase(principal.getRole())
+                || "LIBRARIAN".equalsIgnoreCase(principal.getRole());
+        LoanDto loan = loanService.borrowBook(principal.getId(), isStaff, request);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.ok("Tạo phiếu mượn thành công", loan));
     }
 
     @PostMapping("/{id}/return")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ApiResponse<LoanDto> returnBook(@PathVariable Long id) {
         return ApiResponse.ok("Ghi nhận trả sách thành công", loanService.returnBook(id));
     }
 
     @GetMapping("/my")
+    @PreAuthorize("hasRole('READER')")
     public ApiResponse<Page<LoanDto>> getMyLoans(
             @AuthenticationPrincipal CustomUserPrincipal principal,
             @RequestParam(required = false) String status,

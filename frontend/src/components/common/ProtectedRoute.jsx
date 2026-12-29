@@ -15,6 +15,12 @@ export default function ProtectedRoute({ children, allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
+    const roleNames = {
+      ADMIN: 'Quản trị viên (Admin)',
+      LIBRARIAN: 'Thủ thư',
+      READER: 'Độc giả',
+    };
+    const allowedText = allowedRoles.map((r) => roleNames[r] || r).join(' / ');
     return (
       <div className="mx-auto max-w-lg px-6 py-20 text-center">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-error-container text-on-error-container">
@@ -24,7 +30,7 @@ export default function ProtectedRoute({ children, allowedRoles }) {
           Không đủ quyền truy cập
         </h1>
         <p className="mt-2 text-sm text-on-surface-variant">
-          Khu vực này chỉ dành cho tài khoản Thủ thư / Quản trị viên.
+          Chức năng này chỉ dành cho tài khoản: {allowedText}.
         </p>
         <a
           href="/"

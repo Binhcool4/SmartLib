@@ -10,7 +10,7 @@ import { formatDate } from '../../utils/formatDate';
 export default function BookDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, isStaff } = useAuth();
 
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -202,20 +202,48 @@ export default function BookDetailPage() {
             </div>
           )}
 
+          {isStaff && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-primary/25 bg-surface-low px-4 py-3 text-sm text-on-surface-variant">
+              <div className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined mt-0.5 text-lg text-primary" aria-hidden="true">info</span>
+                <span>
+                  Tài khoản <strong className="text-on-surface">Thủ thư / Quản trị viên</strong> không sử dụng chức năng tự mượn sách.
+                  Bạn có thể lập phiếu mượn hộ độc giả hoặc cập nhật thông tin đầu sách tại khu vực nghiệp vụ.
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/admin/loans"
+                  className="rounded border border-primary/40 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-surface-container"
+                >
+                  Lập phiếu tại quầy
+                </Link>
+                <Link
+                  to="/admin/books"
+                  className="rounded border border-outline-variant px-3 py-1.5 text-xs font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary"
+                >
+                  Quản lý sách
+                </Link>
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="button"
-              disabled={!isAvailable || borrowing}
-              onClick={handleBorrow}
-              className="inline-flex items-center gap-2 rounded bg-primary px-6 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">library_add</span>
-              {borrowing
-                ? 'Đang tạo phiếu mượn...'
-                : isAvailable
-                  ? 'Đặt mượn sách'
-                  : 'Hiện đã hết sách'}
-            </button>
+            {!isStaff && (
+              <button
+                type="button"
+                disabled={!isAvailable || borrowing}
+                onClick={handleBorrow}
+                className="inline-flex items-center gap-2 rounded bg-primary px-6 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">library_add</span>
+                {borrowing
+                  ? 'Đang tạo phiếu mượn...'
+                  : isAvailable
+                    ? 'Đặt mượn sách'
+                    : 'Hiện đã hết sách'}
+              </button>
+            )}
 
             <Link
               to="/"

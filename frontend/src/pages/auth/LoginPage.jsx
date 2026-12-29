@@ -30,7 +30,8 @@ export default function LoginPage({ initialTab = 'login' }) {
     setSubmitting(true);
     try {
       const data = await login({ email: loginEmail.trim(), password: loginPassword });
-      if (data?.role === 'ADMIN' && from === '/') {
+      const isStaff = data?.role === 'ADMIN' || data?.role === 'LIBRARIAN';
+      if (isStaff && from === '/') {
         navigate('/admin/books', { replace: true });
       } else {
         navigate(from, { replace: true });
@@ -193,6 +194,7 @@ export default function LoginPage({ initialTab = 'login' }) {
               <div className="rounded border border-outline-variant/70 bg-surface-low p-3 text-xs text-on-surface-variant">
                 <p className="font-semibold text-on-surface">Tài khoản thử nghiệm mặc định:</p>
                 <p className="mt-1 font-mono">Độc giả: reader@smartlib.local / Reader@123</p>
+                <p className="font-mono">Thủ thư: librarian@smartlib.local / Librarian@123</p>
                 <p className="font-mono">Admin: admin@smartlib.local / Admin@123</p>
               </div>
             </form>

@@ -2,6 +2,7 @@ package com.smartlibrary.identity.service;
 
 import com.smartlibrary.common.exception.BusinessException;
 import com.smartlibrary.common.exception.ResourceNotFoundException;
+import com.smartlibrary.identity.dto.CreateStaffRequest;
 import com.smartlibrary.identity.dto.UpdateProfileRequest;
 import com.smartlibrary.identity.dto.UserProfileDto;
 import com.smartlibrary.identity.entity.User;
@@ -50,6 +51,22 @@ public class UserService {
     public Page<UserProfileDto> listUsers(String role, Boolean active, String keyword, Pageable pageable) {
         return userRepository.searchUsers(role, active, keyword == null ? null : keyword.trim(), pageable)
                 .map(this::toDto);
+    }
+
+    @Transactional
+    public UserProfileDto createLibrarian(CreateStaffRequest request) {
+        String normalizedEmail = request.getEmail().trim().toLowerCase();
+        if (userRepository.existsByEmailIgnoreCase(normalizedEmail)) {
+            throw BusinessException.conflict("EMAIL_ALREADY_EXISTS", "Email này đã được sử dụng");
+        }
+        User librarian = User.builder()
+                .email(normalizedEmail)
+                .fullName(request.getFullName().trim())
+                .passwordHash(passwordEncoder.encode(request.getPassword()))
+                .role("LIBRARIAN")
+                .active(true)
+                .build();
+        return toDto(userRepository.save(librarian));
     }
 
     @Transactional

@@ -5,6 +5,7 @@
 **Đặc tả tham chiếu:** [SRS_He_thong_quan_ly_thu_vien_thong_minh_v1_2.docx](../SRS_He_thong_quan_ly_thu_vien_thong_minh_v1_2.docx) (`SRS-SLMS-v1.2`)  
 **Kế hoạch nguồn:** [Ke_hoach_du_an_thu_vien_thong_minh_theo_SRS_v1_2.xlsx](../Ke_hoach_du_an_thu_vien_thong_minh_theo_SRS_v1_2.xlsx)  
 **Thiết kế UI/UX Figma:** `https://www.figma.com/design/k5zAd1bxxhtLnn9Vn0F9ha/D%E1%BB%B1-%C3%A1n-qu%E1%BA%A3n-l%C3%BD-th%C6%B0-vi%E1%BB%87n?node-id=0-1`  
+**Địa chỉ truy cập Demo:** `http://221.121.2.161:3000`  
 **GitHub Repo:** `https://github.com/Binhcool4/SmartLib`
 
 ---
@@ -204,6 +205,7 @@ Trình tự thực hiện chuẩn 5 bước:
 - **Checklist & Kiểm chứng (`AC-03.1`, `AC-IF.1`):**
   - [x] Độc giả mượn sách → số lượng tồn trên UI giảm ngay → xem được trong `Phiếu mượn của tôi` (có cảnh báo `Sắp đến hạn` / `Quá hạn`) → Admin bấm Trả sách hoàn kho chính xác.
   - [x] Hoàn thiện `ManageLoansPage.jsx` hỗ trợ lọc trạng thái, tìm kiếm, lập phiếu mượn tại quầy và xác nhận trả sách; pass `npm run build`.
+  - [x] **[Cập nhật 29/12/2026 — Tách 3 vai trò]** Tách riêng `READER` (Độc giả), `LIBRARIAN` (Thủ thư) và `ADMIN` (Quản trị viên). Chặn `LIBRARIAN`/`ADMIN` tự mượn sách (`403 STAFF_CANNOT_BORROW`, ẩn nút mượn & tab `Phiếu mượn`); chỉ `ADMIN` truy cập `/admin/users` và tạo tài khoản Thủ thư (`POST /api/admin/users`); cả `LIBRARIAN` & `ADMIN` dùng `/admin/loans`, `/api/admin/loans/readers` để lập phiếu hộ Độc giả.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(frontend,circulation): hoàn thành giao diện Phiếu mượn của tôi và trang Quản lý mượn trả F03
