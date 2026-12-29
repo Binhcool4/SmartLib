@@ -4,9 +4,6 @@ Hệ thống quản lý thư viện sách thông minh (**Smart Library**) đư�
 
 ## Địa chỉ truy cập (Production Demo)
 - **Ứng dụng Web (Frontend + Nginx Reverse Proxy):** http://221.121.2.161:3000
-- **API Endpoint (qua Proxy):** http://221.121.2.161:3000/api
-- **Ảnh bìa MinIO (qua Proxy):** http://221.121.2.161:3000/storage
-- **MinIO Console:** http://221.121.2.161:9001 *(khi mở cổng trên firewall)*
 - **GitHub Repository:** https://github.com/Binhcool4/SmartLib
 
 ## Phân quyền hệ thống (3 vai trò độc lập)
