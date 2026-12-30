@@ -43,7 +43,7 @@ Trình tự thực hiện chuẩn 5 bước:
 | `T07` | 3 | 2026-12-26 | Catalog (Frontend) | `F02` | 3.0h | `Đã xong` |
 | `T08` | 3 | 2026-12-27 | Circulation — Mượn/Trả (Backend) | `F03` | 3.0h | `Đã xong` |
 | `T09` | 4 | 2026-12-29 | Circulation — Mượn/Trả (Frontend) | `F03` | 2.5h | `Đã xong` |
-| `T15` | 4 | 2026-12-30 | Analytics & Gợi ý sách (`BE + FE`) | `F06, F07` | 2.5h | `Cần làm` |
+| `T15` | 4 | 2026-12-30 | Analytics & Gợi ý sách (`BE + FE`) | `F06, F07` | 2.5h | `Đã xong` |
 | `T16` | 4 | 2026-12-31 | Catalog — Đánh giá 1–5 sao (`BE + FE`) | `F08` | 2.0h | `Cần làm` |
 | `T17` | 4 | 2027-01-01 | Catalog — Kiểm duyệt đánh giá (Thủ thư/Admin) | `F08` | 1.5h | `Cần làm` |
 | `T18` | 4 | 2027-01-02 | Circulation — Đặt trước khi hết kho | `F09` | 2.0h | `Cần làm` |
@@ -212,14 +212,14 @@ Trình tự thực hiện chuẩn 5 bước:
   ```
 
 #### Ngày 30/12/2026 — `T15`: Gợi ý sách theo lịch sử mượn (`F06`) & Thống kê/nhắc hạn trên Thủ thư/Admin (`F07`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 2.5h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-07.01–02`, `FR-06.01`, `IF-02`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 2.5h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-07.01–02`, `FR-06.01`, `IF-02`
 - **Phạm vi kỹ thuật (`analytics/`, `ai/` & Frontend):**
   - Backend `analytics/`: `GET /api/admin/analytics/overview` (tổng sách, bản sách đang mượn, quá hạn, chuỗi thống kê lượt mượn/trả theo ngày/tuần/tháng) và `GET /api/admin/analytics/overdue` (danh sách phiếu sắp đến hạn trong 2 ngày & phiếu đã quá hạn).
   - Backend `ai/`: `GET /api/ai/recommendations` phân tích các `category_id` / tác giả từ lịch sử `loans` của độc giả để gợi ý sách chưa mượn; fallback top sách mượn nhiều/đánh giá cao cho khách mới.
   - Frontend: Hoàn thiện `DashboardPage.jsx` cho Thủ thư/Admin và mục **"Gợi ý dành cho bạn"** trên `HomePage.jsx`.
 - **Checklist & Kiểm chứng (`AC-07.1`, `AC-06.1`):**
-  - [ ] Dashboard Thủ thư/Admin khớp số liệu thực tế và liệt kê đúng các phiếu sắp/quá hạn.
-  - [ ] Mục gợi ý trả sách phù hợp lịch sử mượn và có fallback khi tài khoản mới chưa mượn sách nào.
+  - [x] Dashboard Thủ thư/Admin khớp số liệu thực tế và liệt kê đúng các phiếu sắp/quá hạn.
+  - [x] Mục gợi ý trả sách phù hợp lịch sử mượn và có fallback khi tài khoản mới chưa mượn sách nào.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(analytics,ai): hoàn thành Dashboard thống kê nhắc hạn F07 và gợi ý sách theo lịch sử mượn F06

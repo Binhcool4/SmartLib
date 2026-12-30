@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface BookRepository extends JpaRepository<Book, Long> {
@@ -18,6 +19,10 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     boolean existsByIsbnIgnoreCaseAndIdNot(String isbn, Long id);
 
     long countByCategoryId(Long categoryId);
+
+    long countByActiveTrue();
+
+    List<Book> findByActiveTrue();
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT b FROM Book b WHERE b.id = :id")

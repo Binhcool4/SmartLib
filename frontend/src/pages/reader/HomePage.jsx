@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { bookApi } from '../../api/bookApi';
+import { aiApi } from '../../api/aiApi';
 import { getErrorMessage } from '../../api/axiosClient';
+import { useAuth } from '../../context/AuthContext';
 import BookFilter from '../../components/book/BookFilter';
 import BookCard from '../../components/book/BookCard';
 import Pagination from '../../components/common/Pagination';
 import Loading from '../../components/common/Loading';
 
 export default function HomePage() {
+  const { user } = useAuth();
   const [categories, setCategories] = useState([]);
   const [booksPage, setBooksPage] = useState({ content: [], totalElements: 0, totalPages: 0, number: 0 });
+  const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -24,6 +29,13 @@ export default function HomePage() {
       .then((res) => setCategories(res.data?.data || []))
       .catch(() => setCategories([]));
   }, []);
+
+  useEffect(() => {
+    aiApi
+      .getRecommendations(4)
+      .then((res) => setRecommendations(res.data?.data || []))
+      .catch(() => setRecommendations([]));
+  }, [user?.id]);
 
   const fetchBooks = useCallback(async () => {
     setLoading(true);
@@ -94,6 +106,57 @@ export default function HomePage() {
         onSearchSubmit={handleSearchSubmit}
         onReset={handleReset}
       />
+
+      {/* Personalized Recommendations (F06) */}
+      {recommendations.length > 0 && !appliedKeyword && !categoryId && page === 0 && (
+        <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-low/60 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-xl text-primary" aria-hidden="true">
+                auto_awesome
+              </span>
+              <h2 className="font-headline text-xl font-semibold text-on-surface">
+                Gợi ý dành cho bạn
+              </h2>
+            </div>
+            <span className="text-xs font-medium text-on-surface-variant">
+              {recommendations.some((r) => r.personalized)
+                ? 'Dựa trên lịch sử mượn sách của bạn'
+                : 'Đầu sách nổi bật sẵn có tại thư viện'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {recommendations.map((rec) => (
+              <Link
+                key={rec.id}
+                to={`/books/${rec.id}`}
+                className="group flex flex-col justify-between gap-3 rounded-md border border-outline-variant bg-surface-lowest p-4 transition-all hover:border-primary hover:shadow-card-hover"
+              >
+                <div className="flex flex-col gap-1.5">
+                  <span className="w-fit rounded-full bg-surface-container px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                    {rec.reason}
+                  </span>
+                  <h3 className="font-headline text-base font-semibold leading-snug text-on-surface group-hover:text-primary">
+                    {rec.title}
+                  </h3>
+                  <p className="text-xs text-on-surface-variant">{rec.author}</p>
+                </div>
+                <div className="flex items-center justify-between border-t border-outline-variant/50 pt-2 text-xs">
+                  <span className="text-on-surface-variant">{rec.categoryName || 'Tổng hợp'}</span>
+                  <span
+                    className={`font-mono font-semibold tabular-nums ${
+                      rec.availableCopies > 0 ? 'text-success' : 'text-error'
+                    }`}
+                  >
+                    {rec.availableCopies > 0 ? `Còn ${rec.availableCopies}` : 'Hết sách'}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Results Header */}
       <div className="flex items-center justify-between gap-4 border-b border-outline-variant/60 pb-3">

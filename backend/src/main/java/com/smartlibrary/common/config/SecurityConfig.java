@@ -45,7 +45,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/books/**", "/api/categories/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/ai/health", "/api/loans/health").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/ai/health", "/api/ai/recommendations", "/api/loans/health").permitAll()
                 .requestMatchers("/api/admin/users/**").hasRole("ADMIN")
                 .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "LIBRARIAN")
                 .anyRequest().authenticated()

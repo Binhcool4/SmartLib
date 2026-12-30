@@ -10,12 +10,29 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
 import java.util.Collection;
+import java.util.List;
 
 public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     long countByUserIdAndStatusIn(Long userId, Collection<String> statuses);
 
     boolean existsByUserIdAndBookIdAndStatusIn(Long userId, Long bookId, Collection<String> statuses);
+
+    long countByStatusIn(Collection<String> statuses);
+
+    long countByStatus(String status);
+
+    long countByStatusAndDueAtBetween(String status, Instant start, Instant end);
+
+    long countByBorrowedAtBetween(Instant start, Instant end);
+
+    long countByReturnedAtBetween(Instant start, Instant end);
+
+    List<Loan> findByStatusOrderByDueAtAsc(String status);
+
+    List<Loan> findByStatusAndDueAtBetweenOrderByDueAtAsc(String status, Instant start, Instant end);
+
+    List<Loan> findByUserId(Long userId);
 
     @Query("""
             SELECT l FROM Loan l
