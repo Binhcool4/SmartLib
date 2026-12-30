@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { bookApi } from '../../api/bookApi';
 import { getErrorMessage } from '../../api/axiosClient';
+import { resizeCoverImage } from '../../utils/resizeCoverImage';
 import Loading from '../../components/common/Loading';
 import Pagination from '../../components/common/Pagination';
 
@@ -107,11 +108,18 @@ export default function ManageBooksPage() {
     setBookModalOpen(true);
   };
 
-  const handleFileChange = (e) => {
+  const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setCoverFile(file);
-    setCoverPreview(URL.createObjectURL(file));
+    setModalError('');
+    try {
+      const processed = await resizeCoverImage(file);
+      setCoverFile(processed);
+      setCoverPreview(URL.createObjectURL(processed));
+    } catch (err) {
+      setCoverFile(null);
+      setModalError(err?.message || 'Không thể xử lý ảnh bìa.');
+    }
   };
 
   const handleSaveBook = async (e) => {
@@ -479,21 +487,28 @@ export default function ManageBooksPage() {
               </div>
 
               <div className="flex flex-col gap-2 sm:col-span-2">
-                <label className="text-xs font-semibold text-on-surface">Ảnh bìa sách (tải lên MinIO — JPEG/PNG/WebP ≤ 5 MB)</label>
+                <label className="text-xs font-semibold text-on-surface">
+                  Ảnh bìa sách (tải lên MinIO — JPEG/PNG/WebP ≤ 5 MB)
+                </label>
                 <div className="flex items-center gap-4">
                   {coverPreview && (
                     <img
                       src={coverPreview}
                       alt="Xem trước ảnh bìa"
-                      className="h-20 w-14 rounded border border-outline-variant object-cover"
+                      className="aspect-[3/4] w-16 shrink-0 rounded border border-outline-variant object-cover"
                     />
                   )}
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={handleFileChange}
-                    className="text-xs text-on-surface-variant"
-                  />
+                  <div className="flex flex-col gap-1">
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={handleFileChange}
+                      className="text-xs text-on-surface-variant"
+                    />
+                    <p className="text-[11px] text-on-surface-variant">
+                      Hệ thống tự động cắt giữa và chuẩn hóa về kích thước bìa dọc <strong>600×800 px (3:4)</strong> trước khi lưu.
+                    </p>
+                  </div>
                 </div>
               </div>
 
