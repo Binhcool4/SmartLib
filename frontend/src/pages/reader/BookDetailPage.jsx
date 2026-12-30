@@ -97,9 +97,21 @@ export default function BookDetailPage() {
       <div className="grid grid-cols-1 gap-8 rounded-lg border border-outline-variant bg-surface-lowest p-6 md:grid-cols-12 md:p-8">
         {/* Cover Column */}
         <div className="md:col-span-4 lg:col-span-3">
-          <div className="overflow-hidden rounded-md border border-outline-variant bg-surface-low">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-md border border-outline-variant bg-surface-low">
             {book.coverUrl ? (
-              <img src={book.coverUrl} alt={book.title} className="aspect-[3/4] w-full object-cover" />
+              <>
+                <img
+                  src={book.coverUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-md"
+                />
+                <img
+                  src={book.coverUrl}
+                  alt={book.title}
+                  className="relative z-10 h-full w-full object-contain"
+                />
+              </>
             ) : (
               <div className="flex aspect-[3/4] w-full flex-col justify-between bg-gradient-to-br from-[#004369] to-[#005B8D] p-6 text-white">
                 <span className="font-mono text-xs opacity-80">
