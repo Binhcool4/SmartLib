@@ -5,6 +5,8 @@ export const bookApi = {
   getCategories: () => axiosClient.get('/categories'),
   getAll: (params) => axiosClient.get('/books', { params }),
   getById: (id) => axiosClient.get(`/books/${id}`),
+  getReviews: (bookId) => axiosClient.get(`/books/${bookId}/reviews`),
+  createReview: (bookId, payload) => axiosClient.post(`/books/${bookId}/reviews`, payload),
 
   // Admin Categories
   createCategory: (payload) => axiosClient.post('/admin/categories', payload),

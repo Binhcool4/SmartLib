@@ -18,6 +18,8 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     boolean existsByUserIdAndBookIdAndStatusIn(Long userId, Long bookId, Collection<String> statuses);
 
+    boolean existsByUserIdAndBookId(Long userId, Long bookId);
+
     long countByStatusIn(Collection<String> statuses);
 
     long countByStatus(String status);

@@ -44,7 +44,7 @@ Trình tự thực hiện chuẩn 5 bước:
 | `T08` | 3 | 2026-12-27 | Circulation — Mượn/Trả (Backend) | `F03` | 3.0h | `Đã xong` |
 | `T09` | 4 | 2026-12-29 | Circulation — Mượn/Trả (Frontend) | `F03` | 2.5h | `Đã xong` |
 | `T15` | 4 | 2026-12-30 | Analytics & Gợi ý sách (`BE + FE`) | `F06, F07` | 2.5h | `Đã xong` |
-| `T16` | 4 | 2026-12-31 | Catalog — Đánh giá 1–5 sao (`BE + FE`) | `F08` | 2.0h | `Cần làm` |
+| `T16` | 4 | 2026-12-31 | Catalog — Đánh giá 1–5 sao (`BE + FE`) | `F08` | 2.0h | `Đã xong` |
 | `T17` | 4 | 2027-01-01 | Catalog — Kiểm duyệt đánh giá (Thủ thư/Admin) | `F08` | 1.5h | `Cần làm` |
 | `T18` | 4 | 2027-01-02 | Circulation — Đặt trước khi hết kho | `F09` | 2.0h | `Cần làm` |
 | `T20` | 4 | 2027-01-03 | Circulation — API Tự gia hạn mượn | `F10` | 2.0h | `Cần làm` |
@@ -226,12 +226,12 @@ Trình tự thực hiện chuẩn 5 bước:
   ```
 
 #### Ngày 31/12/2026 — `T16`: API & UI đánh giá 1–5 sao, bình luận sau khi mượn sách (`F08`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 2.0h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-08.01`, `BR-08.01`, `NFR-S03`, `CX-05`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 2.0h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-08.01`, `BR-08.01`, `NFR-S03`, `CX-05`
 - **Phạm vi kỹ thuật (`catalog/` & `ReviewSection.jsx`):**
   - Backend: Entity `Review`, `ReviewRepository`, `ReviewService`, `GET /api/books/{id}/reviews`, `POST /api/books/{id}/reviews` (kiểm tra độc giả đã từng có `Loan` cho `bookId` đó, chặn đánh giá trùng lần 2 trả `409 ALREADY_REVIEWED`, validate `rating` 1..5).
   - Frontend: Hoàn thiện `ReviewSection.jsx` trong `BookDetailPage.jsx` (hiển thị sao trung bình, danh sách nhận xét và biểu mẫu gửi đánh giá cho độc giả đủ điều kiện).
 - **Checklist & Kiểm chứng (`AC-08.1`):**
-  - [ ] Độc giả chưa mượn sách không thể gửi đánh giá; độc giả đã mượn gửi được 1 lần và điểm sao trung bình cập nhật đúng.
+  - [x] Độc giả chưa mượn sách không thể gửi đánh giá; độc giả đã mượn gửi được 1 lần và điểm sao trung bình cập nhật đúng.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(catalog): hoàn thành API và giao diện đánh giá 1-5 sao, nhận xét sách F08

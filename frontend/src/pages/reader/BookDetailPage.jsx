@@ -5,6 +5,7 @@ import { loanApi } from '../../api/loanApi';
 import { getErrorMessage } from '../../api/axiosClient';
 import { useAuth } from '../../context/AuthContext';
 import Loading from '../../components/common/Loading';
+import ReviewSection from '../../components/book/ReviewSection';
 import { formatDate } from '../../utils/formatDate';
 
 export default function BookDetailPage() {
@@ -254,6 +255,8 @@ export default function BookDetailPage() {
           </div>
         </div>
       </div>
+
+      <ReviewSection bookId={book.id} onReviewCreated={loadBook} />
     </div>
   );
 }
