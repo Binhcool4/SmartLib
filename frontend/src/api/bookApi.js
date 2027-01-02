@@ -39,4 +39,9 @@ export const bookApi = {
   },
   softDeleteBook: (id) => axiosClient.delete(`/admin/books/${id}`),
   restoreBook: (id) => axiosClient.patch(`/admin/books/${id}/restore`),
+
+  // Admin Reviews (F08)
+  listAdminReviews: (params) => axiosClient.get('/admin/reviews', { params }),
+  updateReviewVisibility: (id, visible) =>
+    axiosClient.patch(`/admin/reviews/${id}/visibility`, { visible }),
 };

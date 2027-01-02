@@ -45,8 +45,8 @@ Trình tự thực hiện chuẩn 5 bước:
 | `T09` | 4 | 2026-12-29 | Circulation — Mượn/Trả (Frontend) | `F03` | 2.5h | `Đã xong` |
 | `T15` | 4 | 2026-12-30 | Analytics & Gợi ý sách (`BE + FE`) | `F06, F07` | 2.5h | `Đã xong` |
 | `T16` | 4 | 2026-12-31 | Catalog — Đánh giá 1–5 sao (`BE + FE`) | `F08` | 2.0h | `Đã xong` |
-| `T17` | 4 | 2027-01-01 | Catalog — Kiểm duyệt đánh giá (Thủ thư/Admin) | `F08` | 1.5h | `Cần làm` |
-| `T18` | 4 | 2027-01-02 | Circulation — Đặt trước khi hết kho | `F09` | 2.0h | `Cần làm` |
+| `T17` | 4 | 2027-01-01 | Catalog — Kiểm duyệt đánh giá (Thủ thư/Admin) | `F08` | 1.5h | `Đã xong` |
+| `T18` | 4 | 2027-01-02 | Circulation — Đặt trước khi hết kho | `F09` | 2.0h | `Đã xong` |
 | `T20` | 4 | 2027-01-03 | Circulation — API Tự gia hạn mượn | `F10` | 2.0h | `Cần làm` |
 | `T19` | 5 | 2027-01-05 | Circulation — Hàng đợi FIFO khi trả sách | `F09` | 2.0h | `Cần làm` |
 | `T21` | 5 | 2027-01-05 | Circulation — Giao diện Gia hạn (Reader/Thủ thư/Admin) | `F10` | 1.5h | `Cần làm` |
@@ -238,24 +238,24 @@ Trình tự thực hiện chuẩn 5 bước:
   ```
 
 #### Ngày 01/01/2027 — `T17`: Trang kiểm duyệt & ẩn bình luận vi phạm cho Thủ thư/Admin (`F08`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 1.5h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-08.02`, `IF-02`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 1.5h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-08.02`, `IF-02`
 - **Phạm vi kỹ thuật (`catalog/` & `ManageReviewsPage.jsx`):**
   - Backend: `GET /api/admin/reviews` (lọc theo sách, điểm sao, trạng thái hiển thị) và `PATCH /api/admin/reviews/{id}/visibility` (`visible = true/false`). Chỉ tính điểm trung bình trên các đánh giá có `visible = true`.
   - Frontend: Hoàn thiện `ManageReviewsPage.jsx` cho phép Thủ thư/Admin rà soát và ẩn/hiện bình luận.
 - **Checklist & Kiểm chứng (`AC-08.1`):**
-  - [ ] Khi Thủ thư/Admin ẩn một bình luận vi phạm, bình luận đó biến mất khỏi trang chi tiết sách công khai và điểm sao trung bình được tính lại ngay.
+  - [x] Khi Thủ thư/Admin ẩn một bình luận vi phạm, bình luận đó biến mất khỏi trang chi tiết sách công khai và điểm sao trung bình được tính lại ngay.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(catalog,admin): hoàn thành chức năng kiểm duyệt và ẩn bình luận vi phạm cho Admin F08
   ```
 
 #### Ngày 02/01/2027 — `T18`: API & UI đặt giữ chỗ khi tồn kho = 0 (`F09`)
-- **Trạng thái:** `Cần làm` | **Ước tính:** 2.0h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-09.01`, `BR-09.01`, `CX-03`
+- **Trạng thái:** `Đã xong` | **Ước tính:** 2.0h | **Ưu tiên:** Trung bình | **Mã SRS:** `FR-09.01`, `BR-09.01`, `CX-03`
 - **Phạm vi kỹ thuật (`circulation/` & `MyReservationsPage.jsx`):**
   - Backend: Entity `Reservation`, `POST /api/reservations` (chỉ cho phép khi `available_copies == 0`, chặn nếu vẫn còn sách trên kệ hoặc độc giả đã đặt/đang mượn cuốn đó, tự tính `queue_position` theo FIFO), `DELETE /api/reservations/{id}` (hủy đặt trước), `GET /api/reservations/my`.
   - Frontend: Hiển thị nút **Đặt trước giữ chỗ** trên `BookDetailPage.jsx` khi sách hết kho và hoàn thiện trang `MyReservationsPage.jsx` hiển thị vị trí hàng đợi.
 - **Checklist & Kiểm chứng (`AC-09.1`):**
-  - [ ] Đặt trước khi `available_copies > 0` bị từ chối `422`; khi `= 0` xếp đúng vị trí `1, 2, 3...` theo thời gian tạo.
+  - [x] Đặt trước khi `available_copies > 0` bị từ chối `422`; khi `= 0` xếp đúng vị trí `1, 2, 3...` theo thời gian tạo.
 - **Mẫu commit tiếng Việt:**
   ```text
   feat(circulation): hoàn thành API và giao diện đặt trước sách khi hết kho F09

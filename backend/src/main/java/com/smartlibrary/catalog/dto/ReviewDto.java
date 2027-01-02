@@ -10,8 +10,10 @@ import java.time.Instant;
 public class ReviewDto {
     private Long id;
     private Long bookId;
+    private String bookTitle;
     private Long userId;
     private String userFullName;
+    private String userEmail;
     private int rating;
     private String comment;
     private boolean visible;

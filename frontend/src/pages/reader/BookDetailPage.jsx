@@ -59,6 +59,27 @@ export default function BookDetailPage() {
     }
   };
 
+  const handleReserve = async () => {
+    if (!user) {
+      navigate('/login', { state: { from: { pathname: `/books/${id}` } } });
+      return;
+    }
+    setBorrowing(true);
+    setActionMessage('');
+    setActionError('');
+    try {
+      const res = await loanApi.createReservation(book.id);
+      const created = res.data?.data;
+      setActionMessage(
+        `Đã đặt trước giữ chỗ thành công! Vị trí hàng đợi của bạn: #${created?.queuePosition}.`
+      );
+    } catch (err) {
+      setActionError(getErrorMessage(err, 'Không thể đặt trước đầu sách này.'));
+    } finally {
+      setBorrowing(false);
+    }
+  };
+
   if (loading) return <Loading label="Đang tải chi tiết đầu sách..." />;
 
   if (error || !book) {
@@ -231,19 +252,27 @@ export default function BookDetailPage() {
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {!isStaff && (
-              <button
-                type="button"
-                disabled={!isAvailable || borrowing}
-                onClick={handleBorrow}
-                className="inline-flex items-center gap-2 rounded bg-primary px-6 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <span className="material-symbols-outlined text-lg" aria-hidden="true">library_add</span>
-                {borrowing
-                  ? 'Đang tạo phiếu mượn...'
-                  : isAvailable
-                    ? 'Đặt mượn sách'
-                    : 'Hiện đã hết sách'}
-              </button>
+              isAvailable ? (
+                <button
+                  type="button"
+                  disabled={borrowing}
+                  onClick={handleBorrow}
+                  className="inline-flex items-center gap-2 rounded bg-primary px-6 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <span className="material-symbols-outlined text-lg" aria-hidden="true">library_add</span>
+                  {borrowing ? 'Đang tạo phiếu mượn...' : 'Đặt mượn sách'}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={borrowing}
+                  onClick={handleReserve}
+                  className="inline-flex items-center gap-2 rounded bg-secondary px-6 py-2.5 text-sm font-semibold text-on-secondary transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <span className="material-symbols-outlined text-lg" aria-hidden="true">bookmark_add</span>
+                  {borrowing ? 'Đang xếp hàng...' : 'Đặt trước giữ chỗ'}
+                </button>
+              )
             )}
 
             <Link

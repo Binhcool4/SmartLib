@@ -13,6 +13,8 @@ import com.smartlibrary.common.exception.ResourceNotFoundException;
 import com.smartlibrary.identity.entity.User;
 import com.smartlibrary.identity.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -79,12 +81,33 @@ public class ReviewService {
         return toDto(reviewRepository.save(review));
     }
 
+    @Transactional(readOnly = true)
+    public Page<ReviewDto> listAllReviews(Long bookId, Integer rating, Boolean visible, String keyword, Pageable pageable) {
+        return reviewRepository.searchReviews(
+                bookId,
+                rating,
+                visible,
+                keyword == null ? null : keyword.trim(),
+                pageable
+        ).map(this::toDto);
+    }
+
+    @Transactional
+    public ReviewDto updateVisibility(Long reviewId, boolean visible) {
+        Review review = reviewRepository.findById(reviewId)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đánh giá với ID: " + reviewId));
+        review.setVisible(visible);
+        return toDto(reviewRepository.save(review));
+    }
+
     public ReviewDto toDto(Review review) {
         return ReviewDto.builder()
                 .id(review.getId())
                 .bookId(review.getBook().getId())
+                .bookTitle(review.getBook().getTitle())
                 .userId(review.getUser().getId())
                 .userFullName(review.getUser().getFullName())
+                .userEmail(review.getUser().getEmail())
                 .rating(review.getRating())
                 .comment(review.getComment())
                 .visible(review.isVisible())

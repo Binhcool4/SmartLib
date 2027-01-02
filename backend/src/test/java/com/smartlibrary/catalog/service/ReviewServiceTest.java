@@ -117,4 +117,18 @@ class ReviewServiceTest {
         assertEquals(3L, res.getTotalReviews());
         assertEquals(1, res.getReviews().size());
     }
+
+    @Test
+    void updateVisibility_hidesReviewSuccessfully() {
+        User reader = User.builder().id(10L).fullName("Nguyễn Minh").build();
+        Book book = Book.builder().id(1L).title("Clean Code").build();
+        Review review = Review.builder().id(55L).user(reader).book(book).rating(2).visible(true).build();
+
+        when(reviewRepository.findById(55L)).thenReturn(Optional.of(review));
+        when(reviewRepository.save(any(Review.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        ReviewDto dto = reviewService.updateVisibility(55L, false);
+
+        assertFalse(dto.isVisible());
+    }
 }

@@ -56,9 +56,14 @@ export default function Navbar() {
                 Khám phá
               </NavLink>
               {isReader && (
-                <NavLink to="/my-loans" className={navLinkClass}>
-                  Phiếu mượn
-                </NavLink>
+                <>
+                  <NavLink to="/my-loans" className={navLinkClass}>
+                    Phiếu mượn
+                  </NavLink>
+                  <NavLink to="/my-reservations" className={navLinkClass}>
+                    Đặt trước
+                  </NavLink>
+                </>
               )}
               {isStaff && (
                 <>
@@ -141,13 +146,22 @@ export default function Navbar() {
                         Khám phá
                       </Link>
                       {isReader && (
-                        <Link
-                          to="/my-loans"
-                          onClick={() => setMenuOpen(false)}
-                          className="rounded px-3 py-2 text-sm text-on-surface hover:bg-surface-low"
-                        >
-                          Phiếu mượn của tôi
-                        </Link>
+                        <>
+                          <Link
+                            to="/my-loans"
+                            onClick={() => setMenuOpen(false)}
+                            className="rounded px-3 py-2 text-sm text-on-surface hover:bg-surface-low"
+                          >
+                            Phiếu mượn của tôi
+                          </Link>
+                          <Link
+                            to="/my-reservations"
+                            onClick={() => setMenuOpen(false)}
+                            className="rounded px-3 py-2 text-sm text-on-surface hover:bg-surface-low"
+                          >
+                            Đặt trước giữ chỗ
+                          </Link>
+                        </>
                       )}
                       {isStaff && (
                         <>
